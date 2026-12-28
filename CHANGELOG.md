@@ -4,6 +4,19 @@ All notable changes to Composa are recorded here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+### Changed
+
+- This fork looks for updates in its own releases, not upstream's, whose installer would replace it with a build that lacks the fixes below.
+
+### Security
+
+- A project file that names one image as both a layer's pixels and a mask no longer makes the renderer read past the end of it. Masks are held to the same size ceiling as layers, and a project whose images need more than the computer's memory is refused.
+- Only HEIC, AVIF, TIFF, camera RAW and SVG files reach ImageMagick, each read as the format it is, and an image over the size ceiling is refused before it is decoded. A decode that stalls is stopped after its time limit.
+- A Photoshop file whose descriptors nest without end is reported as unreadable instead of ending the program.
+- A `.xcf.gz` that unpacks to more than 512 MB is refused.
+- Explorer, ImageMagick and the other programs Composa starts are started by their full path, never from the current folder.
+- An agent's file tools refuse network and device paths on Windows, where only looking at one signs in to another computer.
+
 ## [1.4.0] - 2026-10-03
 
 Models that run on your own machine, and the first features taken from Lolly: Select Subject, Object Selection and Remove Background find the subject of an ordinary photo, Image Size enlarges with invented detail, a Color Lookup adjustment with bundled film looks and a `.cube` export, and GIMP files open as layers.

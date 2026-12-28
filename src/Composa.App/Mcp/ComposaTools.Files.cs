@@ -126,8 +126,11 @@ public sealed partial class ComposaTools
 
     private static string Absolute(string path)
     {
-        if (string.IsNullOrWhiteSpace(path) || !Path.IsPathRooted(path)) throw new McpException("Give an absolute path.");
-        return Path.GetFullPath(path);
+        if (string.IsNullOrWhiteSpace(path) || !Path.IsPathFullyQualified(path)) throw new McpException("Give an absolute path.");
+        path = Path.GetFullPath(path);
+        // Only asking whether a file on another computer exists makes Windows sign in to that computer as the person.
+        if (path.StartsWith(@"\\", StringComparison.Ordinal)) throw new McpException("Give a path on this computer, not a network or device path.");
+        return path;
     }
 
     /// <summary>Refuses a path that would replace a file the agent did not ask to replace; a document's own file is fair game.</summary>

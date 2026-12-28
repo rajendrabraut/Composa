@@ -11,8 +11,14 @@ public static class AppInfo
 {
     public const string Name = "Composa";
 
+    /// <summary>
+    /// The repository this build is released from, and so the only one it takes updates from: upstream's installer would
+    /// replace this build with one that lacks its fixes.
+    /// </summary>
+    public const string Repository = "rajendrabraut/Composa";
+
     /// <summary>The release URL a user is sent to when a newer version exists.</summary>
-    public const string ReleasesUrl = "https://github.com/dvdstelt/Composa/releases";
+    public const string ReleasesUrl = "https://github.com/" + Repository + "/releases";
 
     /// <summary>
     /// The version without build metadata: MinVer writes <c>0.2.0+&lt;sha&gt;</c>, and the commit hash is

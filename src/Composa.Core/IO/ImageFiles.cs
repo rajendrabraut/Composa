@@ -19,7 +19,7 @@ public static class ImageFiles
             using var stream = File.OpenRead(path);
             return Load(stream, Path.GetFileName(path));
         }
-        catch (InvalidDataException) when (ImageMagick.IsAvailable)
+        catch (InvalidDataException) when (ImageMagick.FormatOf(path) != null && ImageMagick.IsAvailable)
         {
             // Skia has no HEIC, AVIF or TIFF decoder; ImageMagick fills the gap. When it cannot read
             // the file either, its reason is the one worth reporting, since it was the last to try.

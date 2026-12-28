@@ -46,20 +46,17 @@ internal static class XcfReader
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidDataException) { return false; }
     }
 
-    /// <summary>Unpacks a gzipped file into memory, refusing one that unpacks past what a file may be.</summary>
-    public static byte[] Unpack(byte[] data)
+    private const int MaxUnpackedBytes = 512 * 1024 * 1024;
+
+    /// <summary>Unpacks a gzipped file into memory, refusing one that unpacks past <paramref name="limit"/>: a thousandth of that is enough to fill it.</summary>
+    public static byte[] Unpack(byte[] data, int limit = MaxUnpackedBytes)
     {
         try
         {
             using var unpacked = new GZipStream(new MemoryStream(data), CompressionMode.Decompress);
             using var output = new MemoryStream();
-            var buffer = new byte[1 << 16];
-            int read;
-            while ((read = unpacked.Read(buffer)) > 0)
-            {
-                if (output.Length + read > int.MaxValue - 1024) throw XcfException.TooLarge();
-                output.Write(buffer, 0, read);
-            }
+            if (!unpacked.CopyAtMost(output, limit))
+                throw new XcfException($"The GIMP file unpacks to more than {limit / (1024 * 1024)} MB. Save it from GIMP as .xcf, without the compression, to open it.");
             return output.ToArray();
         }
         catch (InvalidDataException) { throw XcfException.Truncated(); }

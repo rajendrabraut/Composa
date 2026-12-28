@@ -155,6 +155,13 @@ public class McpTests
             Assert.Equal("Undid Add Image.", Text(await Pumped(client.CallToolAsync("undo"))));
             var missing = await Pumped(client.CallToolAsync("place_image", new Dictionary<string, object?> { ["path"] = picture + ".missing" }));
             Assert.Equal(true, missing.IsError);
+            foreach (var (tool, argument) in new[] { ("place_image", "path"), ("open_document", "path"), ("adjust_color_lookup", "look") })
+            {
+                if (!OperatingSystem.IsWindows()) break; // Only Windows signs in to a computer to answer whether it has a file.
+                var elsewhere = await Pumped(client.CallToolAsync(tool, new Dictionary<string, object?> { [argument] = @"\\127.0.0.1\nothing\a.png" }));
+                Assert.Equal(true, elsewhere.IsError);
+                Assert.Contains("on this computer", Text(elsewhere));
+            }
             Assert.Equal("Undid Add Image.", Text(await Pumped(client.CallToolAsync("undo"))));
         }
         finally { File.Delete(picture); }

@@ -34,12 +34,12 @@ public sealed class FileRevealTests : IDisposable
     public void Windows_asks_Explorer_to_select_the_file()
     {
         var command = FileReveal.CommandFor(Platform.Windows, @"C:\Users\ada\Downloads\composa-1.3.0-win-x64-setup (1).exe");
-        Assert.Equivalent(new ShellCommand("explorer.exe", [@"/select,""C:\Users\ada\Downloads\composa-1.3.0-win-x64-setup (1).exe"""], Verbatim: true), command, strict: true);
+        Assert.Equivalent(new ShellCommand(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe"), [@"/select,""C:\Users\ada\Downloads\composa-1.3.0-win-x64-setup (1).exe"""], Verbatim: true), command, strict: true);
     }
 
     [Fact]
     public void MacOS_asks_open_to_reveal_the_file()
-        => Assert.Equivalent(new ShellCommand("open", ["-R", "/Users/ada/Downloads/x.zip"]), FileReveal.CommandFor(Platform.MacOS, "/Users/ada/Downloads/x.zip"), strict: true);
+        => Assert.Equivalent(new ShellCommand("/usr/bin/open", ["-R", "/Users/ada/Downloads/x.zip"]), FileReveal.CommandFor(Platform.MacOS, "/Users/ada/Downloads/x.zip"), strict: true);
 
     [Fact]
     public async Task Linux_asks_the_file_manager_over_DBus()
