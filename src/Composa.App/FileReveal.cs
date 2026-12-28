@@ -45,8 +45,9 @@ public static class FileReveal
     {
         // Explorer wants /select and the quoted path as one argument with no space between them, which
         // ordinary quoting would get wrong.
-        AppPaths.Platform.Windows => new ShellCommand("explorer.exe", [$"/select,\"{path}\""], Verbatim: true),
-        AppPaths.Platform.MacOS => new ShellCommand("open", ["-R", path]),
+        // Both by full path: a bare name is looked for in the current folder first.
+        AppPaths.Platform.Windows => new ShellCommand(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe"), [$"/select,\"{path}\""], Verbatim: true),
+        AppPaths.Platform.MacOS => new ShellCommand("/usr/bin/open", ["-R", path]),
         _ => null,
     };
 

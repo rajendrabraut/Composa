@@ -1,4 +1,6 @@
 using System.Diagnostics;
+using System.Text;
+using Composa.Model;
 
 namespace Composa.IO;
 
@@ -50,6 +52,31 @@ public static class ImageMagick
 
     public static bool IsAvailable => Current != null;
 
+    /// <summary>
+    /// ImageMagick's name for the format a file really is, or null when it is none that is opened through it. Left to
+    /// itself ImageMagick looks inside a file and reads any of some two hundred formats, scripts that name other files
+    /// among them, so every conversion names the format it expects.
+    /// </summary>
+    public static string? FormatOf(string path)
+    {
+        if (RawImporter.IsRaw(path)) return "dng"; // LibRaw's reader, which every camera format shares and which tells them apart itself.
+        Span<byte> head = stackalloc byte[12];
+        using (var stream = File.OpenRead(path))
+            if (stream.ReadAtLeast(head, head.Length, throwOnEndOfStream: false) < head.Length) return null;
+        if (head[..4].SequenceEqual("II*\0"u8) || head[..4].SequenceEqual("MM\0*"u8) || head[..4].SequenceEqual("II+\0"u8) || head[..4].SequenceEqual("MM\0+"u8)) return "tiff";
+        if (!head[4..8].SequenceEqual("ftyp"u8)) return null;
+        return Encoding.ASCII.GetString(head[8..]) switch
+        {
+            "avif" or "avis" => "avif",
+            "heic" or "heix" or "heim" or "heis" or "hevc" or "hevx" or "hevm" or "hevs" or "mif1" or "msf1" => "heic",
+            _ => null
+        };
+    }
+
+    /// <summary>The format to name in a conversion, or the reason there is none.</summary>
+    public static string RequiredFormat(string path) =>
+        FormatOf(path) ?? throw new InvalidDataException($"{Path.GetFileName(path)} could not be decoded. It is not a HEIC, AVIF, TIFF or camera RAW file.");
+
     /// <summary>Converts through whichever ImageMagick is available, or returns null when there is none.</summary>
     public static byte[]? Convert(string path, ImageMagickOutput output) => Current?.Convert(path, output);
 
@@ -66,7 +93,7 @@ public sealed class ImageMagickTool : IImageMagick
 {
     private ImageMagickTool(string executable) => Executable = executable;
 
-    /// <summary>What is invoked, a bare name or a full path.</summary>
+    /// <summary>The full path of what is invoked.</summary>
     public string Executable { get; }
 
     /// <summary>Finds an installed ImageMagick, or returns null when there is none.</summary>
@@ -74,28 +101,32 @@ public sealed class ImageMagickTool : IImageMagick
 
     public byte[] Convert(string path, ImageMagickOutput output)
     {
+        var source = $"{ImageMagick.RequiredFormat(path)}:{path}[0]";
         string[] arguments = output == ImageMagickOutput.Png
-            ? [path + "[0]", "-auto-orient", "png:-"]
-            : [path + "[0]", "-auto-orient", "-depth", "16", "pam:-"];
+            ? [source, "-auto-orient", "png:-"]
+            : [source, "-auto-orient", "-depth", "16", "pam:-"];
         // A RAW decode is several seconds of work on a large sensor, so it gets longer than an image.
         return Run(path, arguments, output == ImageMagickOutput.Png ? 60_000 : 180_000);
     }
 
     /// <summary>ImageMagick sizes an SVG from its resolution, 96 dots per inch being the size the file declares; the background must be set before the file is read.</summary>
     public byte[] Rasterize(string path, double scale) =>
-        Run(path, ["-background", "none", "-density", (96 * scale).ToString("0.####", System.Globalization.CultureInfo.InvariantCulture), path + "[0]", "png:-"], 60_000);
+        Run(path, ["-background", "none", "-density", (96 * scale).ToString("0.####", System.Globalization.CultureInfo.InvariantCulture), $"svg:{path}[0]", "png:-"], 60_000);
 
     private byte[] Run(string path, string[] arguments, int timeout)
     {
-        using var process = Start(arguments) ?? throw new InvalidDataException($"{Path.GetFileName(path)} could not be read: ImageMagick did not start.");
+        // The sides are bounded before anything is decoded; how much memory and disk a decode may take is the distribution's policy.
+        var side = DocumentLimits.MaxSide.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        using var process = Start(["-limit", "width", side, "-limit", "height", side, .. arguments]) ?? throw new InvalidDataException($"{Path.GetFileName(path)} could not be read: ImageMagick did not start.");
         using var result = new MemoryStream();
         var errors = process.StandardError.ReadToEndAsync();
-        process.StandardOutput.BaseStream.CopyTo(result);
+        var copying = process.StandardOutput.BaseStream.CopyToAsync(result); // Waited for below, or a stalled decode would never time out.
         if (!process.WaitForExit(timeout))
         {
             try { process.Kill(entireProcessTree: true); } catch (Exception error) when (error is InvalidOperationException or System.ComponentModel.Win32Exception) { }
             throw new InvalidDataException($"{Path.GetFileName(path)} took too long to decode.");
         }
+        copying.GetAwaiter().GetResult();
         if (process.ExitCode != 0 || result.Length == 0)
             throw new InvalidDataException($"{Path.GetFileName(path)} could not be decoded. {FirstLine(errors.Result)}".Trim());
         return result.ToArray();
@@ -114,11 +145,11 @@ public sealed class ImageMagickTool : IImageMagick
 
     private static IEnumerable<string> Candidates()
     {
-        yield return "magick"; // ImageMagick 7, and what every platform should find first.
+        if (ProgramPath.Find("magick") is { } magick) yield return magick; // ImageMagick 7, and what every platform should find first.
 
         if (!OperatingSystem.IsWindows())
         {
-            yield return "convert"; // ImageMagick 6, still shipped by several distributions.
+            if (ProgramPath.Find("convert") is { } convert) yield return convert; // ImageMagick 6, still shipped by several distributions.
             yield break;
         }
 

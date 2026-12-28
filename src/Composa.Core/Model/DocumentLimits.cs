@@ -40,7 +40,7 @@ public static class DocumentLimits
     public static bool FitsSurface(long width, long height) =>
         width >= 1 && height >= 1 && width <= MaxSide && height <= MaxSide && width * height <= MaxSurfacePixels;
 
-    private static long PhysicalMemory()
+    internal static long PhysicalMemory()
     {
         // The GC knows the machine's memory, or the container's limit when there is one; either is the right ceiling.
         var total = GC.GetGCMemoryInfo().TotalAvailableMemoryBytes;

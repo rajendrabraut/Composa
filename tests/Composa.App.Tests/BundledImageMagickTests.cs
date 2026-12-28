@@ -1,5 +1,6 @@
 using Composa.Core.Tests;
 using Composa.IO;
+using Composa.Model;
 using SkiaSharp;
 using Magick = ImageMagick;
 
@@ -107,6 +108,49 @@ public class BundledImageMagickTests
             var error = Assert.Throws<InvalidDataException>(() => magick.Convert(path, ImageMagickOutput.Pam16));
             Assert.Contains(Path.GetFileName(path), error.Message);
         }
+        finally { TempFiles.Delete(path); }
+    }
+
+    /// <summary>
+    /// ImageMagick reads some two hundred formats, among them scripts that name other files, and decides which one a
+    /// file is by looking inside. Only the formats Composa means to open may reach it, whatever a file is called.
+    /// </summary>
+    [Theory]
+    [InlineData(".tiff", ImageMagickOutput.Png)]
+    [InlineData(".heic", ImageMagickOutput.Png)]
+    [InlineData(".cr2", ImageMagickOutput.Pam16)]
+    public void A_file_that_is_not_what_its_name_says_is_refused(string extension, ImageMagickOutput output)
+    {
+        var magick = Load();
+        var path = Path.Combine(Path.GetTempPath(), "composa-" + Guid.NewGuid().ToString("N") + extension);
+        using (var image = new Magick.MagickImage(Magick.MagickColors.Red, 12, 8)) File.WriteAllBytes(path, image.ToByteArray(Magick.MagickFormat.Miff));
+        try { Assert.Contains(Path.GetFileName(path), Assert.Throws<InvalidDataException>(() => magick.Convert(path, output)).Message); }
+        finally { TempFiles.Delete(path); }
+    }
+
+    /// <summary>A black and white TIFF that claims a size, with the pixels of its first row only.</summary>
+    private static byte[] Tiff(int width, int height)
+    {
+        (ushort Tag, int Value)[] fields = [(256, width), (257, height), (258, 1), (259, 1), (262, 1), (273, 122), (277, 1), (278, height), (279, (width + 7) / 8 * height)];
+        using var stream = new MemoryStream();
+        using var writer = new BinaryWriter(stream);
+        writer.Write("II*\0"u8);
+        writer.Write(8);
+        writer.Write((ushort)fields.Length);
+        foreach (var (tag, value) in fields) { writer.Write(tag); writer.Write((ushort)4); writer.Write(1); writer.Write(value); }
+        writer.Write(0);
+        writer.Write(new byte[(width + 7) / 8]);
+        return stream.ToArray();
+    }
+
+    [Theory]
+    [InlineData(DocumentLimits.MaxSide + 1, 1)]
+    [InlineData(15_000, 15_000)] // Sides that fit, and an area that does not.
+    public void An_image_larger_than_any_surface_is_refused_before_it_is_decoded(int width, int height)
+    {
+        var path = Path.Combine(Path.GetTempPath(), "composa-" + Guid.NewGuid().ToString("N") + ".tiff");
+        File.WriteAllBytes(path, Tiff(width, height)); // By hand, since the library no longer makes one this wide either.
+        try { Assert.Matches("(?i)limit|exhausted", Assert.Throws<InvalidDataException>(() => Load().Convert(path, ImageMagickOutput.Png)).Message); }
         finally { TempFiles.Delete(path); }
     }
 }

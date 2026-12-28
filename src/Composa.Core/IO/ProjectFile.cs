@@ -131,13 +131,22 @@ public static class ProjectFile
         JsonSerializer.Serialize(manifestStream, manifest, Json);
     }
 
+    /// <summary>What one image entry may unpack to: the largest surface as a PNG that did not compress at all, with room to spare.</summary>
+    private const long MaxImageBytes = 1L << 30;
+
     public static Document Load(string path)
     {
         using var stream = File.OpenRead(path);
         return Read(stream);
     }
 
-    public static Document Read(Stream stream)
+    public static Document Read(Stream stream) => Read(stream, DocumentLimits.PhysicalMemory());
+
+    /// <param name="rasterBytes">
+    /// What the images may unpack to in all. The machine's memory rather than the import budget: a document that grew
+    /// past that budget while it was edited must open again, and one that needs more than all memory was never saved here.
+    /// </param>
+    internal static Document Read(Stream stream, long rasterBytes)
     {
         using var zip = new ZipArchive(stream, ZipArchiveMode.Read, leaveOpen: true);
         var entry = zip.GetEntry("manifest.json") ?? throw new InvalidDataException("This is not a Composa project: it has no manifest.");
@@ -151,19 +160,24 @@ public static class ProjectFile
             throw new InvalidDataException("The project's canvas size is invalid.");
 
         var document = new Document(manifest.Width, manifest.Height) { Resolution = Math.Clamp(manifest.Resolution, 1, 9600) };
-        var cache = new Dictionary<string, SKBitmap>();
+        // An image is cached by how it was decoded as well as by name: pixels take four bytes each and a mask's one, so
+        // handing one out as the other would have the renderer read past its end.
+        var cache = new Dictionary<(string Name, bool Mask), SKBitmap>();
         var lookups = new Dictionary<string, ColorLattice>();
         var count = 0;
 
         SKBitmap Fetch(string name, bool mask)
         {
             if (name.Contains("..") || name.Contains('/') || name.Contains('\\')) throw new InvalidDataException("The project refers to an unsafe path.");
-            if (cache.TryGetValue(name, out var cached)) return cached;
+            if (cache.TryGetValue((name, mask), out var cached)) return cached;
             var image = zip.GetEntry("images/" + name) ?? throw new InvalidDataException($"An image inside the project is missing ({name}).");
             using var buffer = new MemoryStream();
-            using (var input = image.Open()) input.CopyTo(buffer);
+            using (var input = image.Open())
+                if (!input.CopyAtMost(buffer, MaxImageBytes)) throw new InvalidDataException("An image inside the project is too large.");
             buffer.Position = 0;
-            return cache[name] = mask ? DecodeMask(buffer) : ImageFiles.Load(buffer, name);
+            var decoded = mask ? DecodeMask(buffer) : ImageFiles.Load(buffer, name);
+            if ((rasterBytes -= decoded.ByteCount) < 0) throw new InvalidDataException("The project's images are larger than this computer's memory.");
+            return cache[(name, mask)] = decoded;
         }
 
         ColorLattice FetchLookup(string id)
@@ -229,6 +243,7 @@ public static class ProjectFile
     private static SKBitmap DecodeMask(Stream stream)
     {
         using var codec = SKCodec.Create(stream) ?? throw new InvalidDataException("A mask inside the project is damaged.");
+        if (!DocumentLimits.FitsSurface(codec.Info.Width, codec.Info.Height)) throw new InvalidDataException("A mask inside the project is larger than any layer may be.");
         using var gray = new SKBitmap(new SKImageInfo(codec.Info.Width, codec.Info.Height, SKColorType.Gray8, SKAlphaType.Opaque));
         if (codec.GetPixels(gray.Info, gray.GetPixels()) != SKCodecResult.Success) throw new InvalidDataException("A mask inside the project is damaged.");
         var mask = Pixels.NewMask(gray.Width, gray.Height);

@@ -168,6 +168,7 @@ public sealed partial class ComposaTools(MainWindow window)
         [Description("Multiplies the placed size: 0.5 places it at half the size it would otherwise get")] double scale = 1,
         int? document = null)
     {
+        path = Absolute(path);
         if (!File.Exists(path)) throw new McpException($"There is no file at {path}.");
         if (PsdImport.IsPsd(path) || RawImporter.IsRaw(path)) throw new McpException("Photoshop and camera RAW files need a dialog; open them from the File menu.");
         if (scale is <= 0 or > 16 || double.IsNaN(scale)) throw new McpException("scale must be above 0 and at most 16.");

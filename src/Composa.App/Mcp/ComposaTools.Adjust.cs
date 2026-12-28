@@ -115,7 +115,7 @@ public sealed partial class ComposaTools
         if (Looks.Find(look) is { } bundled) { lattice = bundled; source = look; }
         else if (Path.IsPathRooted(look))
         {
-            var path = Path.GetFullPath(look);
+            var path = Absolute(look);
             if (!File.Exists(path)) throw new McpException($"There is no file at {path}.");
             try { lattice = ColorLattice.Load(path); }
             catch (Exception error) when (error is IOException or InvalidDataException or UnauthorizedAccessException) { throw new McpException($"Couldn't read {Path.GetFileName(path)}: {error.Message}"); }

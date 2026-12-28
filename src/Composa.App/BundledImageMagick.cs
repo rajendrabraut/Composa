@@ -21,6 +21,11 @@ public sealed class BundledImageMagick : IO.IImageMagick
         try
         {
             _ = Magick.MagickNET.Version;
+            // A file only has to claim a size to have it allocated, so the ceilings are the library's to keep. An image
+            // over the area would otherwise move to a file on disk, without a limit; with no disk to use it is refused.
+            Magick.ResourceLimits.Width = Magick.ResourceLimits.Height = Model.DocumentLimits.MaxSide;
+            Magick.ResourceLimits.Area = Model.DocumentLimits.MaxSurfacePixels;
+            Magick.ResourceLimits.Disk = 0;
             return new BundledImageMagick();
         }
         catch (Exception error) when (error is DllNotFoundException or TypeInitializationException or BadImageFormatException or EntryPointNotFoundException)
@@ -30,7 +35,7 @@ public sealed class BundledImageMagick : IO.IImageMagick
         }
     }
 
-    public byte[] Convert(string path, IO.ImageMagickOutput output) => Read(path, new Magick.MagickReadSettings { FrameIndex = 0, FrameCount = 1 }, image =>
+    public byte[] Convert(string path, IO.ImageMagickOutput output) => Read(path, new Magick.MagickReadSettings { FrameIndex = 0, FrameCount = 1, Format = Enum.Parse<Magick.MagickFormat>(IO.ImageMagick.RequiredFormat(path), ignoreCase: true) }, image =>
     {
         image.AutoOrient();
         if (output == IO.ImageMagickOutput.Pam16) image.Depth = 16;
@@ -39,7 +44,7 @@ public sealed class BundledImageMagick : IO.IImageMagick
 
     /// <summary>The resolution decides how large an SVG is drawn, 96 dots per inch being the size it declares.</summary>
     public byte[] Rasterize(string path, double scale) => Read(path,
-        new Magick.MagickReadSettings { FrameIndex = 0, FrameCount = 1, Density = new Magick.Density(96 * scale), BackgroundColor = Magick.MagickColors.Transparent },
+        new Magick.MagickReadSettings { FrameIndex = 0, FrameCount = 1, Density = new Magick.Density(96 * scale), BackgroundColor = Magick.MagickColors.Transparent, Format = Magick.MagickFormat.Svg },
         image => image.ToByteArray(Magick.MagickFormat.Png));
 
     private static byte[] Read(string path, Magick.MagickReadSettings settings, Func<Magick.MagickImage, byte[]> produce)

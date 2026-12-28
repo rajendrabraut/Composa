@@ -24,7 +24,7 @@ public sealed record ReleaseAsset(string Name, string Url, long Size)
     public static bool IsOwnAsset(string url) =>
         Uri.TryCreate(url, UriKind.Absolute, out var uri) && uri.Scheme == Uri.UriSchemeHttps &&
         uri.Host.Equals("github.com", StringComparison.OrdinalIgnoreCase) &&
-        uri.AbsolutePath.StartsWith("/dvdstelt/Composa/releases/download/", StringComparison.Ordinal);
+        uri.AbsolutePath.StartsWith("/" + AppInfo.Repository + "/releases/download/", StringComparison.Ordinal);
 }
 
 /// <param name="Assets">The release's own files, the packages and <see cref="ChecksumsName"/>, and nothing from anywhere else.</param>
@@ -48,7 +48,7 @@ public interface IReleaseSource
 /// <param name="handler">Stands in for the network in tests; null uses a real connection.</param>
 public sealed class GitHubReleaseSource(HttpMessageHandler? handler = null) : IReleaseSource
 {
-    private const string Endpoint = "https://api.github.com/repos/dvdstelt/Composa/releases/latest";
+    private const string Endpoint = "https://api.github.com/repos/" + AppInfo.Repository + "/releases/latest";
 
     /// <summary>
     /// GitHub refuses a request with no User-Agent. Nothing identifying is sent: no version, no
