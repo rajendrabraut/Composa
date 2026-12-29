@@ -64,8 +64,8 @@ Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExe}"
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
 
 [Registry]
-; .cmps is the project format, shared with Composa, so it becomes the default for it.
-Root: HKA; Subkey: "Software\Classes\.cmps"; ValueType: string; ValueName: ""; ValueData: "KamalaStudio.Project"; Flags: uninsdeletevalue
+; .cmps is the project format, shared with Composa. Whichever program has it keeps it; [Code] lets go of it again.
+Root: HKA; Subkey: "Software\Classes\.cmps"; ValueType: string; ValueName: ""; ValueData: "KamalaStudio.Project"; Flags: createvalueifdoesntexist
 Root: HKA; Subkey: "Software\Classes\.cmps\OpenWithProgids"; ValueType: string; ValueName: "KamalaStudio.Project"; ValueData: ""; Flags: uninsdeletevalue
 Root: HKA; Subkey: "Software\Classes\KamalaStudio.Project"; ValueType: string; ValueName: ""; ValueData: "Kamala Studio project"; Flags: uninsdeletekey
 Root: HKA; Subkey: "Software\Classes\KamalaStudio.Project\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{#AppExe},0"
@@ -95,6 +95,17 @@ Root: HKA; Subkey: "Software\Classes\KamalaStudio.Image\shell\open\command"; Val
 ; How Windows names the program in "Open with" and the default apps settings.
 Root: HKA; Subkey: "Software\Classes\Applications\{#AppExe}"; ValueType: string; ValueName: "FriendlyAppName"; ValueData: "{#AppName}"; Flags: uninsdeletekey
 Root: HKA; Subkey: "Software\Classes\Applications\{#AppExe}\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExe}"" ""%1"""
+
+[Code]
+// uninsdeletevalue would remove the .cmps default even when it is Composa's by now.
+procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+var
+  Owner: String;
+begin
+  if (CurUninstallStep = usUninstall) and RegQueryStringValue(HKA, 'Software\Classes\.cmps', '', Owner) then
+    if Owner = 'KamalaStudio.Project' then
+      RegDeleteValue(HKA, 'Software\Classes\.cmps', '');
+end;
 
 [Run]
 Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
