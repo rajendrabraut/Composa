@@ -42,13 +42,13 @@ public sealed record InstallProbes(
 public static class Install
 {
     /// <summary>Where the .deb and .rpm put the application, as <c>scripts/package/stage.sh</c> lays it out.</summary>
-    public const string PackageFolder = "/usr/lib/composa";
+    public const string PackageFolder = "/usr/lib/kamala-studio";
 
     /// <summary>
     /// The uninstall key Inno Setup writes for <c>packaging/windows/composa.iss</c>: its fixed AppId
     /// followed by <c>_is1</c>, in HKCU for a per-user install and HKLM for one for every user.
     /// </summary>
-    public const string InnoUninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\{3D9BED7E-2C94-450E-A609-E183B1E42ACA}_is1";
+    public const string InnoUninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\{700FA2B4-86D4-42D3-93E6-BE169E12FBA7}_is1";
 
     private static readonly Lazy<InstallKind> current = new(() => Detect(Probes()));
 
@@ -77,10 +77,10 @@ public static class Install
                     // dpkg keeps a list of every file a package installed. Its name carries the
                     // architecture only for a Multi-Arch: same package, which Composa is not, but both
                     // spellings are cheap to try.
-                    if (new[] { "composa.list", "composa:amd64.list", "composa:arm64.list" }
+                    if (new[] { "kamala-studio.list", "kamala-studio:amd64.list", "kamala-studio:arm64.list" }
                         .Any(list => probe.ReadFile("/var/lib/dpkg/info/" + list)?.Contains(PackageFolder, StringComparison.Ordinal) == true))
                         return InstallKind.Deb;
-                    if (probe.Run("rpm", ["-qf", "--queryformat", "%{NAME}", PackageFolder])?.Trim() == "composa")
+                    if (probe.Run("rpm", ["-qf", "--queryformat", "%{NAME}", PackageFolder])?.Trim() == "kamala-studio")
                         return InstallKind.Rpm;
                 }
                 // Unpacked somewhere by hand, or a package format this does not know, which the

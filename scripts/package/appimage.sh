@@ -26,14 +26,14 @@ cat > "$APPDIR/AppRun" <<'APPRUN'
 #!/bin/sh
 APPDIR="$(dirname "$(readlink -f "$0")")"
 export PATH="$APPDIR/usr/bin:$PATH"
-exec "$APPDIR/usr/lib/composa/composa" "$@"
+exec "$APPDIR/usr/lib/kamala-studio/kamala-studio" "$@"
 APPRUN
 chmod 755 "$APPDIR/AppRun"
 
 # appimagetool looks for the desktop entry and icon at the top level of the AppDir, and reads
 # .DirIcon for the icon a file manager shows.
 cp "$STAGE/usr/share/applications/$APP.desktop" "$APPDIR/$APP.desktop"
-cp "$ROOT/packaging/icons/$APP-256.png" "$APPDIR/$APP.png"
+cp "$ROOT/packaging/icons/composa-256.png" "$APPDIR/$APP.png"
 ln -sf "$APP.png" "$APPDIR/.DirIcon"
 
 TOOL="${APPIMAGETOOL:-$(command -v appimagetool || true)}"

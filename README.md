@@ -1,12 +1,14 @@
-# Composa
+# Kamala Studio
+
+Kamala Studio is based on [Composa](https://github.com/dvdstelt/Composa) by Dennis van der Stelt (MIT license), with fixes for files that are made to do harm. The code keeps Composa's names.
 
 A layer-based image editor for compositing and retouching, with Photoshop-style tools and shortcuts. It is a from-scratch implementation of [Compositor](https://github.com/robbietilton/Compositor), Robbie Tilton's free and open-source macOS app.
 
 https://github.com/user-attachments/assets/e215c376-2bb3-44d2-af26-3117d2c70348
 
-The macOS app is written in Swift on top of AppKit, SwiftUI, CoreImage, Metal and Vision, so it cannot be compiled for anything else. Composa rebuilds the same editor from scratch in C# with .NET 10, [Avalonia](https://avaloniaui.net/) and [SkiaSharp](https://github.com/mono/SkiaSharp), which run on Linux, Windows and macOS alike.
+The macOS app is written in Swift on top of AppKit, SwiftUI, CoreImage, Metal and Vision, so it cannot be compiled for anything else. Kamala Studio rebuilds the same editor from scratch in C# with .NET 10, [Avalonia](https://avaloniaui.net/) and [SkiaSharp](https://github.com/mono/SkiaSharp), which run on Linux, Windows and macOS alike.
 
-Composa is developed on Linux, on X11 and Wayland (through XWayland), and that is where it gets the most use. Windows builds are published too and the full test suite runs on Windows for every change, but the Windows version is newer and has seen far less real use. A macOS build is planned.
+Kamala Studio is developed on Linux, on X11 and Wayland (through XWayland), and that is where it gets the most use. Windows builds are published too and the full test suite runs on Windows for every change, but the Windows version is newer and has seen far less real use. A macOS build is planned.
 
 ## Features
 
@@ -72,23 +74,23 @@ Composa is developed on Linux, on X11 and Wayland (through XWayland), and that i
 - Undo history limited by memory, not by a fixed step count
 - Tools that come in groups open beside their toolbar button when it is held or right-clicked, as in Photoshop: the marquees, the lassos, Magic Wand and Object Selection, Brush and Eraser, the Smear modes and the shapes
 - Tool settings stick between launches: Auto Select, the transform controls, the pixel grid, rulers, guides, the grid and its settings, Snap and the Snap To options keep what you last set them to
-- Autosave for crash recovery: unsaved work is copied to `~/.cache/composa/recovery` every two minutes and offered back after an unclean exit
+- Autosave for crash recovery: unsaved work is copied to `~/.cache/kamala-studio/recovery` every two minutes and offered back after an unclean exit
 
 A user guide covering every tool, menu and the AI control is in [docs/](docs/README.md).
 
 ### AI control
 
-Composa can be driven by an AI agent through the [Model Context Protocol](https://modelcontextprotocol.io). Tick **Help > Allow AI Control** (off by default, remembered between launches) and the running application answers on a private, per-user pipe; the status bar says "AI connected" while an agent is attached. Every tool goes through the same editing commands the window uses, so an agent's change shows up as it happens and Ctrl+Z takes it back like any other step.
+Kamala Studio can be driven by an AI agent through the [Model Context Protocol](https://modelcontextprotocol.io). Tick **Help > Allow AI Control** (off by default, remembered between launches) and the running application answers on a private, per-user pipe; the status bar says "AI connected" while an agent is attached. Every tool goes through the same editing commands the window uses, so an agent's change shows up as it happens and Ctrl+Z takes it back like any other step.
 
-An MCP client reaches the application through `composa --mcp`, a bridge that carries the client's stdio to the pipe. The bridge outlives the application: while Composa is not running the tool list is empty, and each time it is started the tools appear again, so Composa can be started, quit and updated without touching the client. For Claude Code, from the folder you work in:
+An MCP client reaches the application through `kamala-studio --mcp`, a bridge that carries the client's stdio to the pipe. The bridge outlives the application: while Kamala Studio is not running the tool list is empty, and each time it is started the tools appear again, so Kamala Studio can be started, quit and updated without touching the client. For Claude Code, from the folder you work in:
 
 ```bash
-claude mcp add composa -- composa --mcp
+claude mcp add kamala-studio -- kamala-studio --mcp
 ```
 
-Add `--launch` after `--mcp` and the bridge starts Composa when it is not running at the moment the client connects; a later quit is yours and is left alone.
+Add `--launch` after `--mcp` and the bridge starts Kamala Studio when it is not running at the moment the client connects; a later quit is yours and is left alone.
 
-The tools create a document, list and describe the open ones, place an image file as a layer, add a layer, fill it, add text, paint brush strokes, add shapes and lines, apply every adjustment (in place or as an adjustment layer) and every filter but Camera Raw, including Painterly, which repaints a layer in brush strokes that follow the picture so a photo becomes a painting that is still that photo, make and modify selections (marquee, lasso, wand, object, subject), select, rename, hide, reorder, duplicate, delete, move, resize and rotate layers, set opacity and blend mode, open a project or image file, save the project, export it as PNG, JPEG or WebP, undo, and render the canvas to a PNG so the agent can see what it did, with a labelled grid to read coordinates from or a region at full size. For drawing by hand there are the colors at points (sample_color), the picture's edges as polylines in canvas coordinates (trace_edges) and many strokes in one call (paint_strokes), so an agent's lines and colors can come from the picture instead of from a guess. The document list, a document's layers and its render are also resources (`composa://documents`, `composa://documents/1`, `composa://documents/1/image`) for a client that attaches context instead of calling tools. More follow. The macOS app instead watches its project folder for changes made by other programs; Composa has the agent talk to the editor.
+The tools create a document, list and describe the open ones, place an image file as a layer, add a layer, fill it, add text, paint brush strokes, add shapes and lines, apply every adjustment (in place or as an adjustment layer) and every filter but Camera Raw, including Painterly, which repaints a layer in brush strokes that follow the picture so a photo becomes a painting that is still that photo, make and modify selections (marquee, lasso, wand, object, subject), select, rename, hide, reorder, duplicate, delete, move, resize and rotate layers, set opacity and blend mode, open a project or image file, save the project, export it as PNG, JPEG or WebP, undo, and render the canvas to a PNG so the agent can see what it did, with a labelled grid to read coordinates from or a region at full size. For drawing by hand there are the colors at points (sample_color), the picture's edges as polylines in canvas coordinates (trace_edges) and many strokes in one call (paint_strokes), so an agent's lines and colors can come from the picture instead of from a guess. The document list, a document's layers and its render are also resources (`kamala-studio://documents`, `kamala-studio://documents/1`, `kamala-studio://documents/1/image`) for a client that attaches context instead of calling tools. More follow. The macOS app instead watches its project folder for changes made by other programs; Kamala Studio has the agent talk to the editor.
 
 ## Differences from the macOS app
 
@@ -105,20 +107,20 @@ The tools create a document, list and describe the open ones, place an image fil
 - Camera RAW files open only through ImageMagick's LibRaw delegate. The develop step applies exposure and white balance to the 16-bit decoded frame rather than to the sensor data, as Apple's RAW pipeline does on macOS, so its temperature and tint are relative to the camera's reading and there is no tone Boost control.
 - The Camera Raw Filter has no Geometry group (Upright and guided lines), no vectorscope, no Option-drag clipping views, no point colors and no sharpening-mask overlay; its white-balance eyedropper works on the thumbnail in the panel rather than on the canvas, because the panel is a dialog. The filter renders on the full layer while you drag, so a very large layer answers more slowly than the macOS preview does.
 - Layer masks always move with their layer, so the layer menu has no Link Mask item.
-- A project changed on disk by another program while it is open is not reloaded; the macOS app watches its project folder and reloads it. Composa's projects are single files that nothing else edits.
+- A project changed on disk by another program while it is open is not reloaded; the macOS app watches its project folder and reloads it. Kamala Studio's projects are single files that nothing else edits.
 - The transform bar's angle field has no dial; the dials sit beside the angle fields in the effects and blur dialogs.
-- Composa tells you when a newer version is available and downloads it when you ask, but never installs it by itself: Install hands the checked file to its installer, and nothing is downloaded or replaced behind your back. See [Update checks](#update-checks).
+- Kamala Studio tells you when a newer version is available and downloads it when you ask, but never installs it by itself: Install hands the checked file to its installer, and nothing is downloaded or replaced behind your back. See [Update checks](#update-checks).
 
 Beyond the macOS app, this version adds Ctrl-drag to move a layer with any tool, Bold and Italic text, Brightness/Contrast, Sharpen, Dodge and Burn, WebP export, canvas and layer rotation, pen pressure, and autosave with crash recovery. Its Photoshop import also opens flattened files and zip-compressed layers, keeps solid color fill layers live, and maps Brightness/Contrast, Exposure, Invert, Black & White and Color Balance adjustments.
 
 ## Download
 
-Every release publishes these on the [releases page](https://github.com/dvdstelt/Composa/releases), for x86-64 and arm64. None of them needs .NET installed.
+Every release publishes these on the [releases page](https://github.com/rajendrabraut/Composa/releases), for x86-64 and arm64. None of them needs .NET installed.
 
 | Format | For | Notes |
 | --- | --- | --- |
 | `-setup.exe` | Windows 10 and 11 | Installs for your account without administrator rights, adds a Start menu entry and the `.cmps` file type. |
-| `-win-x64.zip` | Windows, no installation | Extract anywhere and run `composa.exe`. |
+| `-win-x64.zip` | Windows, no installation | Extract anywhere and run `kamala-studio.exe`. |
 | `.AppImage` | Any Linux distribution | One file, no installation. Mark it executable and run it. |
 | `.deb` | Debian, Ubuntu, Mint, Pop!_OS | Installs the launcher, icons and the `.cmps` file type. |
 | `.rpm` | Fedora, RHEL, openSUSE | As above. |
@@ -133,58 +135,58 @@ sha256sum -c sha256sums.txt --ignore-missing
 On Windows, compare the output of this with the line for that file:
 
 ```powershell
-Get-FileHash .\composa-*-setup.exe
+Get-FileHash .\kamala-studio-*-setup.exe
 ```
 
 ### Windows
 
-Run `composa-<version>-win-x64-setup.exe`, or `win-arm64` on a Windows on Arm machine. It installs for your account only; if you have administrator rights it also offers to install for every user. The file type registration makes Composa the program for `.cmps` projects and adds it to **Open with** for images, without taking any image type away from the program that opens it today. Uninstall it from **Settings > Apps** like anything else. Your preferences stay behind in `%APPDATA%\Composa`.
+Run `kamala-studio-<version>-win-x64-setup.exe`, or `win-arm64` on a Windows on Arm machine. It installs for your account only; if you have administrator rights it also offers to install for every user. The file type registration makes Kamala Studio the program for `.cmps` projects and adds it to **Open with** for images, without taking any image type away from the program that opens it today. Uninstall it from **Settings > Apps** like anything else. Your preferences stay behind in `%APPDATA%\Kamala Studio`.
 
-Composa's Windows builds are not code signed yet, so the first time you run the installer or `composa.exe`, Microsoft Defender SmartScreen stops it with "Windows protected your PC". Click **More info**, check that the publisher reads "Unknown publisher" and the file name is the one you downloaded, then click **Run anyway**. SmartScreen shows this for any program that is unsigned or has not yet been downloaded often enough to build a reputation; it is not a detection of anything in the file. Checking the download against `sha256sums.txt` is the way to know it is the file that was published.
+Kamala Studio's Windows builds are not code signed yet, so the first time you run the installer or `kamala-studio.exe`, Microsoft Defender SmartScreen stops it with "Windows protected your PC". Click **More info**, check that the publisher reads "Unknown publisher" and the file name is the one you downloaded, then click **Run anyway**. SmartScreen shows this for any program that is unsigned or has not yet been downloaded often enough to build a reputation; it is not a detection of anything in the file. Checking the download against `sha256sums.txt` is the way to know it is the file that was published.
 
 ### AppImage
 
 ```bash
-chmod +x Composa-*.AppImage && ./Composa-*.AppImage
+chmod +x KamalaStudio-*.AppImage && ./KamalaStudio-*.AppImage
 ```
 
 ### Debian, Ubuntu and derivatives
 
 ```bash
-sudo apt install ./composa_*_amd64.deb
+sudo apt install ./kamala-studio_*_amd64.deb
 ```
 
 ### Fedora, RHEL and openSUSE
 
 ```bash
-sudo dnf install ./composa-*.x86_64.rpm
+sudo dnf install ./kamala-studio-*.x86_64.rpm
 ```
 
 ### Tarball, installed for one user
 
 ```bash
-tar xzf composa-*-linux-x64.tar.gz && cd composa-*-linux-x64 && ./install.sh
+tar xzf kamala-studio-*-linux-x64.tar.gz && cd kamala-studio-*-linux-x64 && ./install.sh
 ```
 
 That installs under `~/.local`, so it needs no root. Set `PREFIX` to install elsewhere.
 
 ### Update checks
 
-Composa checks once a day whether a newer version has been released, and shows a dismissable strip when there is one, with its release notes, Skip this version and Download.
+Kamala Studio checks once a day whether a newer version has been released, and shows a dismissable strip when there is one, with its release notes, Skip this version and Download.
 
-Download fetches the release's file for the way your copy was installed and the processor it runs on (the `.deb`, `.rpm`, AppImage or tarball, the Windows installer or zip) into your Downloads folder, and checks it against the release's `sha256sums.txt` before offering it. Show in Folder then opens the file manager with it selected, and Install, where there is an installer, hands it over: on Windows Composa quits, asking about unsaved work, and starts the setup; a `.deb` or `.rpm` opens in your software installer, with the `sudo apt install` or `sudo dnf install` command beside it to copy. A downloaded AppImage is made executable. Nothing is downloaded until you press Download, nothing starts until you press Install, and Composa never replaces its own files. The Windows builds are unsigned, so SmartScreen may warn when the setup starts, as it does for a setup downloaded from the releases page. More in [Settings and updates](docs/settings-and-updates.md#updates).
+Download fetches the release's file for the way your copy was installed and the processor it runs on (the `.deb`, `.rpm`, AppImage or tarball, the Windows installer or zip) into your Downloads folder, and checks it against the release's `sha256sums.txt` before offering it. Show in Folder then opens the file manager with it selected, and Install, where there is an installer, hands it over: on Windows Kamala Studio quits, asking about unsaved work, and starts the setup; a `.deb` or `.rpm` opens in your software installer, with the `sudo apt install` or `sudo dnf install` command beside it to copy. A downloaded AppImage is made executable. Nothing is downloaded until you press Download, nothing starts until you press Install, and Kamala Studio never replaces its own files. The Windows builds are unsigned, so SmartScreen may warn when the setup starts, as it does for a setup downloaded from the releases page. More in [Settings and updates](docs/settings-and-updates.md#updates).
 
-The check is a single anonymous `GET` to `https://api.github.com/repos/dvdstelt/Composa/releases/latest`. It sends no version number, no identifier, no machine details and no telemetry of any kind, and GitHub sees only what any visitor to that URL would show. If the request fails, nothing is reported and nothing is retried until the next day. A download sends the same and nothing more.
+The check is a single anonymous `GET` to `https://api.github.com/repos/rajendrabraut/Composa/releases/latest`. It sends no version number, no identifier, no machine details and no telemetry of any kind, and GitHub sees only what any visitor to that URL would show. If the request fails, nothing is reported and nothing is retried until the next day. A download sends the same and nothing more.
 
 Turn it off under **Help > Check for Updates Automatically**, or set `COMPOSA_DISABLE_UPDATE_CHECK=1`, which is there so a distribution packager can switch it off without patching code. **Help > Check for Updates** still works when the automatic check is off.
 
-The `.deb` and `.rpm` check too: they are downloaded from the releases page and installed by hand, so no repository will offer you the next version. Upgrade with Download and Install in the strip, or by installing the new release's file over the old one (`sudo apt install ./composa_*.deb` or `sudo dnf install ./composa-*.rpm`). A package built for a repository with `UPDATE_CHANNEL=managed` never checks on its own; there, the menu item says that the package manager owns updates rather than pointing you around it.
+The `.deb` and `.rpm` check too: they are downloaded from the releases page and installed by hand, so no repository will offer you the next version. Upgrade with Download and Install in the strip, or by installing the new release's file over the old one (`sudo apt install ./kamala-studio_*.deb` or `sudo dnf install ./kamala-studio-*.rpm`). A package built for a repository with `UPDATE_CHANNEL=managed` never checks on its own; there, the menu item says that the package manager owns updates rather than pointing you around it.
 
 ### ImageMagick
 
 HEIC, AVIF, TIFF, SVG and camera RAW files open through ImageMagick.
 
-On Windows it is included: the download carries [Magick.NET](https://github.com/dlemstra/Magick.NET), so nothing has to be installed separately. Its licences, including those of the LGPL libraries it contains for RAW and HEIC, are in `THIRD-PARTY-NOTICES.txt` and `ImageMagick-NOTICE.txt` next to `composa.exe`.
+On Windows it is included: the download carries [Magick.NET](https://github.com/dlemstra/Magick.NET), so nothing has to be installed separately. Its licences, including those of the LGPL libraries it contains for RAW and HEIC, are in `THIRD-PARTY-NOTICES.txt` and `ImageMagick-NOTICE.txt` next to `kamala-studio.exe`.
 
 On Linux the packages recommend rather than require it, because every distribution ships ImageMagick and it is needed only for those formats. Install it if you want them; everything else works without it.
 

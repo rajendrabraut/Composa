@@ -8,7 +8,7 @@ public class RecoveryTests
     [Fact]
     public async Task Modified_documents_are_autosaved_and_forgotten_once_saved()
     {
-        var folder = Path.Combine(Path.GetTempPath(), "composa-recovery-" + Guid.NewGuid().ToString("N"));
+        var folder = Path.Combine(Path.GetTempPath(), "kamala-studio-recovery-" + Guid.NewGuid().ToString("N"));
         try
         {
             var recovery = new Recovery(folder);

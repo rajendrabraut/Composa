@@ -21,15 +21,15 @@ namespace Composa.App.Tests;
 /// </summary>
 public class McpTests
 {
-    private static readonly string App = Path.Combine(AppContext.BaseDirectory, "composa.dll");
+    private static readonly string App = Path.Combine(AppContext.BaseDirectory, "kamala-studio.dll");
 
     private static string PipeName() => OperatingSystem.IsWindows()
-        ? $"composa-test-{Guid.NewGuid():N}"
-        : Path.Combine(Path.GetTempPath(), $"composa-test-{Guid.NewGuid():N}.sock");
+        ? $"kamala-studio-test-{Guid.NewGuid():N}"
+        : Path.Combine(Path.GetTempPath(), $"kamala-studio-test-{Guid.NewGuid():N}.sock");
 
     private static StdioClientTransport Bridge(string pipe) => new(new StdioClientTransportOptions
     {
-        Name = "composa", Command = "dotnet", Arguments = [App, "--mcp"],
+        Name = "kamala-studio", Command = "dotnet", Arguments = [App, "--mcp"],
         EnvironmentVariables = new Dictionary<string, string?> { [McpPipe.Variable] = pipe }
     });
 
@@ -71,9 +71,9 @@ public class McpTests
             tools.Select(t => t.Name).Order());
 
         var resources = await client.ListResourcesAsync();
-        Assert.Equal(["composa://documents"], resources.Select(r => r.Uri));
-        Assert.Equal(["composa://documents/{number}", "composa://documents/{number}/image"], (await client.ListResourceTemplatesAsync()).Select(r => r.UriTemplate).Order());
-        var none = await Pumped(client.ReadResourceAsync("composa://documents"));
+        Assert.Equal(["kamala-studio://documents"], resources.Select(r => r.Uri));
+        Assert.Equal(["kamala-studio://documents/{number}", "kamala-studio://documents/{number}/image"], (await client.ListResourceTemplatesAsync()).Select(r => r.UriTemplate).Order());
+        var none = await Pumped(client.ReadResourceAsync("kamala-studio://documents"));
         Assert.Equal("No document is open.", Assert.IsType<TextResourceContents>(Assert.Single(none.Contents)).Text);
 
         var tooBig = await Pumped(client.CallToolAsync("new_document", new Dictionary<string, object?> { ["width"] = 40000, ["height"] = 10 }));
@@ -111,15 +111,15 @@ public class McpTests
         Assert.Equal(150, png.Height);
         Assert.Equal(SKColors.Red, png.GetPixel(190, 140));
 
-        var asResource = await Pumped(client.ReadResourceAsync("composa://documents/1"));
+        var asResource = await Pumped(client.ReadResourceAsync("kamala-studio://documents/1"));
         var text = Assert.IsType<TextResourceContents>(Assert.Single(asResource.Contents));
-        Assert.Equal("composa://documents/1", text.Uri);
+        Assert.Equal("kamala-studio://documents/1", text.Uri);
         Assert.Contains("- \"Background\"", text.Text);
-        var imageResource = await Pumped(client.ReadResourceAsync("composa://documents/1/image"));
+        var imageResource = await Pumped(client.ReadResourceAsync("kamala-studio://documents/1/image"));
         var blob = Assert.IsType<BlobResourceContents>(Assert.Single(imageResource.Contents));
         Assert.Equal("image/png", blob.MimeType);
         using (var fromResource = SKBitmap.Decode(blob.DecodedData.ToArray())) { Assert.Equal(400, fromResource.Width); Assert.Equal(SKColors.Red, fromResource.GetPixel(390, 290)); }
-        var noSuch = await Assert.ThrowsAnyAsync<McpException>(async () => await Pumped(client.ReadResourceAsync("composa://documents/9")));
+        var noSuch = await Assert.ThrowsAnyAsync<McpException>(async () => await Pumped(client.ReadResourceAsync("kamala-studio://documents/9")));
         Assert.Contains("no document 9", noSuch.Message);
 
         // The subject tools with the plain method, which is exact here: the blue text is what stands out from the red.
@@ -143,7 +143,7 @@ public class McpTests
         Assert.Equal(true, notRaster.IsError);
         Assert.Contains("must be a raster layer shown larger than its own pixels", Text(notRaster));
 
-        var picture = Path.Combine(Path.GetTempPath(), $"composa-place-{Guid.NewGuid():N}.png");
+        var picture = Path.Combine(Path.GetTempPath(), $"kamala-studio-place-{Guid.NewGuid():N}.png");
         using (var wide = new SKBitmap(800, 200)) { wide.Erase(SKColors.Lime); ImageFiles.Save(wide, picture, ExportFormat.Png); }
         try
         {
@@ -262,7 +262,7 @@ public class McpTests
         var badLook = await Pumped(client.CallToolAsync("adjust_color_lookup", new Dictionary<string, object?> { ["look"] = "Kodachrome" }));
         Assert.Equal(true, badLook.IsError);
         Assert.Contains("Fine Mono", Text(badLook));
-        var noFile = await Pumped(client.CallToolAsync("adjust_color_lookup", new Dictionary<string, object?> { ["look"] = Path.Combine(Path.GetTempPath(), "composa-missing-look.cube") }));
+        var noFile = await Pumped(client.CallToolAsync("adjust_color_lookup", new Dictionary<string, object?> { ["look"] = Path.Combine(Path.GetTempPath(), "kamala-studio-missing-look.cube") }));
         Assert.Equal(true, noFile.IsError);
         Assert.Contains("no file", Text(noFile));
         var onLive = await Pumped(client.CallToolAsync("adjust_exposure", new Dictionary<string, object?> { ["exposure"] = 1, ["layer"] = "Greeting" }));
@@ -322,7 +322,7 @@ public class McpTests
         Assert.Contains("no layer", Text(unknown));
 
         // Files: save, export and open.
-        var folder = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), $"composa-files-{Guid.NewGuid():N}")).FullName;
+        var folder = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), $"kamala-studio-files-{Guid.NewGuid():N}")).FullName;
         try
         {
             var never = await Pumped(client.CallToolAsync("save_document"));
@@ -449,7 +449,7 @@ public class McpTests
         Assert.Contains("new_document", (await client.ListToolsAsync()).Select(t => t.Name));
         Assert.Contains("Created document 1", Text(await Pumped(client.CallToolAsync("new_document", new Dictionary<string, object?> { ["width"] = 64, ["height"] = 64 }))));
 
-        first.Dispose();                                                                     // Composa quits.
+        first.Dispose();                                                                     // Kamala Studio quits.
         await Pumped(() => changes >= 2);
         Assert.Empty(await client.ListToolsAsync());
 
@@ -458,7 +458,7 @@ public class McpTests
         await Pumped(() => changes >= 3);
         Assert.Equal(changes, resourceChanges);                                              // Resources are announced alongside the tools.
         Assert.Contains("1: \"Untitled\" 64×64 px", Text(await Pumped(client.CallToolAsync("list_documents"))));
-        Assert.Contains("composa://documents", (await client.ListResourcesAsync()).Select(r => r.Uri));
+        Assert.Contains("kamala-studio://documents", (await client.ListResourcesAsync()).Select(r => r.Uri));
     }
 
     [Fact]

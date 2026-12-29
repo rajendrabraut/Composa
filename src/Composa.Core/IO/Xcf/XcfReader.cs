@@ -107,10 +107,10 @@ internal static class XcfReader
         file.Width = width;
         file.Height = height;
         if (version >= 4)
-            file.Precision = XcfPrecision.FromCode(version, cursor.U32()) ?? throw new XcfException("This GIMP file stores its pixels in a precision Composa can't read.");
+            file.Precision = XcfPrecision.FromCode(version, cursor.U32()) ?? throw new XcfException("This GIMP file stores its pixels in a precision Kamala Studio can't read.");
 
         ReadProperties(ref cursor, (id, payload) => ImageProperty(file, id, payload));
-        if (file.Compression is < 0 or > 2) throw new XcfException("This GIMP file uses a tile compression Composa can't read.");
+        if (file.Compression is < 0 or > 2) throw new XcfException("This GIMP file uses a tile compression Kamala Studio can't read.");
 
         var pointers = new List<long>();
         while (true)

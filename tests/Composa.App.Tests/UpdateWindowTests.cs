@@ -23,7 +23,7 @@ public sealed class UpdateWindowTests : IDisposable
     private const string Tag = "v99.0.0";
     private const string Base = "https://github.com/rajendrabraut/Composa/releases/download/" + Tag + "/";
 
-    private readonly string folder = Path.Combine(Path.GetTempPath(), "composa-update-" + Guid.NewGuid().ToString("N"));
+    private readonly string folder = Path.Combine(Path.GetTempPath(), "kamala-studio-update-" + Guid.NewGuid().ToString("N"));
     private readonly byte[] package = RandomNumberGenerator.GetBytes(200_000);
 
     public void Dispose()
@@ -33,9 +33,9 @@ public sealed class UpdateWindowTests : IDisposable
 
     private static readonly string[] Names =
     [
-        "composa_99.0.0_amd64.deb", "composa_99.0.0_arm64.deb", "composa-99.0.0-1.x86_64.rpm", "composa-99.0.0-1.aarch64.rpm",
-        "Composa-99.0.0-x86_64.AppImage", "Composa-99.0.0-aarch64.AppImage", "composa-99.0.0-linux-x64.tar.gz", "composa-99.0.0-linux-arm64.tar.gz",
-        "composa-99.0.0-win-x64-setup.exe", "composa-99.0.0-win-arm64-setup.exe", "composa-99.0.0-win-x64.zip", "composa-99.0.0-win-arm64.zip",
+        "kamala-studio_99.0.0_amd64.deb", "kamala-studio_99.0.0_arm64.deb", "kamala-studio-99.0.0-1.x86_64.rpm", "kamala-studio-99.0.0-1.aarch64.rpm",
+        "KamalaStudio-99.0.0-x86_64.AppImage", "KamalaStudio-99.0.0-aarch64.AppImage", "kamala-studio-99.0.0-linux-x64.tar.gz", "kamala-studio-99.0.0-linux-arm64.tar.gz",
+        "kamala-studio-99.0.0-win-x64-setup.exe", "kamala-studio-99.0.0-win-arm64-setup.exe", "kamala-studio-99.0.0-win-x64.zip", "kamala-studio-99.0.0-win-arm64.zip",
     ];
 
     private sealed class Source(ReleaseInfo release) : IReleaseSource

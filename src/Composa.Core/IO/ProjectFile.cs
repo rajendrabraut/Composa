@@ -149,12 +149,12 @@ public static class ProjectFile
     internal static Document Read(Stream stream, long rasterBytes)
     {
         using var zip = new ZipArchive(stream, ZipArchiveMode.Read, leaveOpen: true);
-        var entry = zip.GetEntry("manifest.json") ?? throw new InvalidDataException("This is not a Composa project: it has no manifest.");
+        var entry = zip.GetEntry("manifest.json") ?? throw new InvalidDataException("This is not a Kamala Studio project: it has no manifest.");
         if (entry.Length > 4 * 1024 * 1024) throw new InvalidDataException("The project's manifest is too large.");
         Manifest manifest;
         using (var manifestStream = entry.Open())
             manifest = JsonSerializer.Deserialize<Manifest>(manifestStream, Json) ?? throw new InvalidDataException("The project's manifest is empty.");
-        if (manifest.Format != Format) throw new InvalidDataException("This is not a Composa project.");
+        if (manifest.Format != Format) throw new InvalidDataException("This is not a Kamala Studio project.");
         if (manifest.Version > Version) throw new InvalidDataException($"This project uses format version {manifest.Version}; this app supports up to version {Version}.");
         if (manifest.Width < 1 || manifest.Height < 1 || manifest.Width > Document.MaxSide || manifest.Height > Document.MaxSide)
             throw new InvalidDataException("The project's canvas size is invalid.");

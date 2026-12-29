@@ -49,7 +49,7 @@ public sealed class XcfImport
         if (info.Length > int.MaxValue) throw XcfException.TooLarge();
         foreach (var (suffix, name) in XcfReader.UnreadableCompression)
             if (path.EndsWith(suffix, StringComparison.OrdinalIgnoreCase))
-                throw new XcfException($"The GIMP file is compressed with {name}, which Composa can't read. Save it from GIMP as .xcf or .xcf.gz.");
+                throw new XcfException($"The GIMP file is compressed with {name}, which Kamala Studio can't read. Save it from GIMP as .xcf or .xcf.gz.");
         return Load(File.ReadAllBytes(path), pixelBudget, info.Name);
     }
 
@@ -98,13 +98,13 @@ public sealed class XcfImport
         // What text laid out afresh may still take, after the pixels the reader already holds.
         var remaining = pixelBudget - file.Layers.Sum(l => (long)(l.Image?.Width ?? 0) * (l.Image?.Height ?? 0) + (long)(l.MaskImage?.Width ?? 0) * (l.MaskImage?.Height ?? 0));
 
-        if (file.Version > XcfReader.KnownVersion) Note(fileName, $"The file was saved by a GIMP newer than this version of Composa knows (format {file.Version}), so anything added since may be missing.");
-        if (file.Precision.Deep) Note(fileName, $"The file keeps {file.Precision.Name} pixels; Composa holds 8 bits per channel, so some precision was lost.");
+        if (file.Version > XcfReader.KnownVersion) Note(fileName, $"The file was saved by a GIMP newer than this version of Kamala Studio knows (format {file.Version}), so anything added since may be missing.");
+        if (file.Precision.Deep) Note(fileName, $"The file keeps {file.Precision.Name} pixels; Kamala Studio holds 8 bits per channel, so some precision was lost.");
         else if (file.Precision.Linear) Note(fileName, "The file keeps linear-light pixels; they were converted to sRGB.");
         if (file.BaseType == 2) Note(fileName, "The indexed palette became RGB colors; the palette itself isn't kept.");
-        if (file.HasIccProfile) Note(fileName, "The file carries a color profile, which Composa doesn't apply yet; colors are taken as sRGB.");
+        if (file.HasIccProfile) Note(fileName, "The file carries a color profile, which Kamala Studio doesn't apply yet; colors are taken as sRGB.");
         if (file.ChannelCount > 0) Note(fileName, file.ChannelCount == 1 ? "A saved channel (selection or alpha channel) was left out." : $"{file.ChannelCount} saved channels (selections or alpha channels) were left out.");
-        if (file.PathCount > 0) Note(fileName, file.PathCount == 1 ? "A path was left out; Composa has no paths." : $"{file.PathCount} paths were left out; Composa has no paths.");
+        if (file.PathCount > 0) Note(fileName, file.PathCount == 1 ? "A path was left out; Kamala Studio has no paths." : $"{file.PathCount} paths were left out; Kamala Studio has no paths.");
 
         // Groups by their item path: a member's path is its group's path with one more index. The file lists layers
         // top to bottom and so do the paths, so each group's children are gathered top first and reversed. A layer

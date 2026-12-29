@@ -96,7 +96,7 @@ public sealed class UpdateNotice : Border
     /// <summary>A newer version exists. <paramref name="canDownload"/> is whether a file for this install can be fetched.</summary>
     public void Show(ReleaseVersion version, bool canDownload)
     {
-        Enter(Phase.Available, $"Composa {version} is available. You are running {AppInfo.Version}.");
+        Enter(Phase.Available, $"Kamala Studio {version} is available. You are running {AppInfo.Version}.");
         if (canDownload) AddButton("Download", () => Download?.Invoke(), "Download it into your Downloads folder, checked against the release's checksums");
         AddButton("Release notes", () => OpenReleasePage?.Invoke());
         AddButton("Skip this version", () => { Skip?.Invoke(); Hide(); });
@@ -113,8 +113,8 @@ public sealed class UpdateNotice : Border
             progress.IsVisible = true;
         }
         message.Text = received.Total is > 0 and var total
-            ? $"Downloading Composa {version}… {Megabytes(received.Received)} of {Megabytes(total)} MB"
-            : $"Downloading Composa {version}… {Megabytes(received.Received)} MB";
+            ? $"Downloading Kamala Studio {version}… {Megabytes(received.Received)} of {Megabytes(total)} MB"
+            : $"Downloading Kamala Studio {version}… {Megabytes(received.Received)} MB";
         fraction = received.Total is > 0 and var whole ? Math.Clamp((double)received.Received / whole, 0, 1) : 0;
         LayOutProgress();
     }
@@ -124,7 +124,7 @@ public sealed class UpdateNotice : Border
     public void ShowReady(ReleaseVersion version, string path, string? installHint, string? terminalCommand)
     {
         // The folder by its own name, which is how the file manager shows it; the tooltip has the whole path.
-        Enter(Phase.Ready, $"Composa {version} is ready in {Path.GetFileName(Path.GetDirectoryName(path))}: {Path.GetFileName(path)}");
+        Enter(Phase.Ready, $"Kamala Studio {version} is ready in {Path.GetFileName(Path.GetDirectoryName(path))}: {Path.GetFileName(path)}");
         ToolTip.SetTip(message, path);
         AddButton("Show in Folder", () => ShowInFolder?.Invoke());
         if (installHint != null) AddButton("Install", () => Install?.Invoke(), installHint);

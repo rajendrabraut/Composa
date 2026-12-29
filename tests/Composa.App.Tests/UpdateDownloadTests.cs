@@ -8,9 +8,9 @@ namespace Composa.App.Tests;
 public sealed class UpdateDownloadTests : IDisposable
 {
     private const string Base = "https://github.com/rajendrabraut/Composa/releases/download/v1.3.0/";
-    private const string Name = "composa_1.3.0_amd64.deb";
+    private const string Name = "kamala-studio_1.3.0_amd64.deb";
 
-    private readonly string folder = Path.Combine(Path.GetTempPath(), "composa-download-" + Guid.NewGuid().ToString("N"));
+    private readonly string folder = Path.Combine(Path.GetTempPath(), "kamala-studio-download-" + Guid.NewGuid().ToString("N"));
     private readonly byte[] package = RandomNumberGenerator.GetBytes(300_000);
 
     public void Dispose()
@@ -28,7 +28,7 @@ public sealed class UpdateDownloadTests : IDisposable
     private Dictionary<string, byte[]> Files(string? sums = null) => new()
     {
         [Base + Name] = package,
-        [Base + "sha256sums.txt"] = Encoding.UTF8.GetBytes(sums ?? $"{Sha([1, 2, 3])}  composa-1.3.0-linux-x64.tar.gz\n{Sha(package)}  {Name}\n"),
+        [Base + "sha256sums.txt"] = Encoding.UTF8.GetBytes(sums ?? $"{Sha([1, 2, 3])}  kamala-studio-1.3.0-linux-x64.tar.gz\n{Sha(package)}  {Name}\n"),
     };
 
     private string[] Leftovers() => Directory.Exists(folder) ? Directory.GetFiles(folder).Select(f => Path.GetFileName(f)).ToArray() : [];
@@ -60,7 +60,7 @@ public sealed class UpdateDownloadTests : IDisposable
         Assert.True(progress.Reports.Zip(progress.Reports.Skip(1)).All(p => p.First.Received <= p.Second.Received));
 
         // The same bare User-Agent as the check, for both requests.
-        Assert.All(http.Requests, r => Assert.Equal("Composa", string.Join(" ", r.Headers.UserAgent.Select(u => u.ToString()))));
+        Assert.All(http.Requests, r => Assert.Equal("KamalaStudio", string.Join(" ", r.Headers.UserAgent.Select(u => u.ToString()))));
     }
 
     [Fact]
@@ -118,22 +118,22 @@ public sealed class UpdateDownloadTests : IDisposable
         Directory.CreateDirectory(folder);
         File.WriteAllBytes(Path.Combine(folder, Name), [1, 2, 3]);
         var sameSize = new byte[package.Length]; // Same length, other contents: the hash has to decide.
-        File.WriteAllBytes(Path.Combine(folder, "composa_1.3.0_amd64 (1).deb"), sameSize);
+        File.WriteAllBytes(Path.Combine(folder, "kamala-studio_1.3.0_amd64 (1).deb"), sameSize);
 
         var result = await new UpdateDownload(new FakeHttp(Files())).Run(Release(), Asset, folder, null, TestContext.Current.CancellationToken);
 
         Assert.Equal(DownloadOutcome.Downloaded, result.Outcome);
-        Assert.Equal(Path.Combine(folder, "composa_1.3.0_amd64 (2).deb"), result.Path);
+        Assert.Equal(Path.Combine(folder, "kamala-studio_1.3.0_amd64 (2).deb"), result.Path);
         Assert.Equal([1, 2, 3], File.ReadAllBytes(Path.Combine(folder, Name)));
-        Assert.Equal(sameSize, File.ReadAllBytes(Path.Combine(folder, "composa_1.3.0_amd64 (1).deb")));
+        Assert.Equal(sameSize, File.ReadAllBytes(Path.Combine(folder, "kamala-studio_1.3.0_amd64 (1).deb")));
         Assert.Equal(package, File.ReadAllBytes(result.Path!));
     }
 
     [Theory]
-    [InlineData("composa_1.3.0_amd64.deb", "composa_1.3.0_amd64 (1).deb")]
-    [InlineData("composa-1.3.0-linux-x64.tar.gz", "composa-1.3.0-linux-x64 (1).tar.gz")]
-    [InlineData("Composa-1.3.0-x86_64.AppImage", "Composa-1.3.0-x86_64 (1).AppImage")]
-    [InlineData("composa-1.3.0-win-x64-setup.exe", "composa-1.3.0-win-x64-setup (1).exe")]
+    [InlineData("kamala-studio_1.3.0_amd64.deb", "kamala-studio_1.3.0_amd64 (1).deb")]
+    [InlineData("kamala-studio-1.3.0-linux-x64.tar.gz", "kamala-studio-1.3.0-linux-x64 (1).tar.gz")]
+    [InlineData("KamalaStudio-1.3.0-x86_64.AppImage", "KamalaStudio-1.3.0-x86_64 (1).AppImage")]
+    [InlineData("kamala-studio-1.3.0-win-x64-setup.exe", "kamala-studio-1.3.0-win-x64-setup (1).exe")]
     public void A_numbered_copy_keeps_its_extension(string name, string expected) => Assert.Equal(expected, UpdateDownload.Numbered(name, 1));
 
     [Fact]

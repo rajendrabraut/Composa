@@ -9,7 +9,7 @@ public sealed class XcfException(string message) : IOException(message)
 {
     public static XcfException NotXcf() => new("This is not a GIMP file.");
     public static XcfException Truncated() => new("The GIMP file could not be read. It may be damaged or incomplete.");
-    public static XcfException TooLarge() => new($"The GIMP file is larger than Composa can hold: {DocumentLimits.MaxSide:N0} pixels a side and {DocumentLimits.MaxSurfaceMegapixels} megapixels for any one layer, {DocumentLimits.DocumentBudgetMegapixels} megapixels of layers in all.");
+    public static XcfException TooLarge() => new($"The GIMP file is larger than Kamala Studio can hold: {DocumentLimits.MaxSide:N0} pixels a side and {DocumentLimits.MaxSurfaceMegapixels} megapixels for any one layer, {DocumentLimits.DocumentBudgetMegapixels} megapixels of layers in all.");
 }
 
 /// <summary>

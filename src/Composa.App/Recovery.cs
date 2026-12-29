@@ -103,7 +103,7 @@ public sealed class Recovery
         try
         {
             using var process = Process.GetProcessById(processId);
-            return !process.HasExited && process.ProcessName.Contains("composa", StringComparison.OrdinalIgnoreCase);
+            return !process.HasExited && process.ProcessName.Contains("kamala-studio", StringComparison.OrdinalIgnoreCase);
         }
         catch (ArgumentException) { return false; }
     }

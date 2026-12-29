@@ -12,5 +12,5 @@ public static class McpPipe
 
     public static string Name => Environment.GetEnvironmentVariable(Variable) is { Length: > 0 } name ? name : Default;
 
-    public static string Default => OperatingSystem.IsWindows() ? "composa-mcp" : Path.Combine(AppPaths.Cache, "mcp.sock");
+    public static string Default => OperatingSystem.IsWindows() ? "kamala-studio-mcp" : Path.Combine(AppPaths.Cache, "mcp.sock");
 }

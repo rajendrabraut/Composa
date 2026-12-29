@@ -52,7 +52,7 @@ internal static class PsdReader
         if (!Matches(data)) throw new PsdException("This is not a Photoshop file.");
         cursor.Skip(4);
         var version = cursor.U16();
-        if (version is not (1 or 2)) throw new PsdException("This Photoshop file uses a format version Composa can't read.");
+        if (version is not (1 or 2)) throw new PsdException("This Photoshop file uses a format version Kamala Studio can't read.");
         var largeDocument = version == 2;
         cursor.Skip(6);
         _ = cursor.U16(); // channels in the merged image; read again with the image data

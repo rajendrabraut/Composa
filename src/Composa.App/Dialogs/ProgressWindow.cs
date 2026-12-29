@@ -20,7 +20,7 @@ public sealed class ProgressWindow : Window
 
     private ProgressWindow(string message, Action cancel)
     {
-        Title = "Composa";
+        Title = "Kamala Studio";
         SizeToContent = SizeToContent.WidthAndHeight;
         CanResize = false;
         ShowInTaskbar = false;

@@ -509,7 +509,7 @@ public class ColorLookupTests
         var warm = Warm();
         var session = EditorSession.NewCanvas(10, 10, SKColors.White);
         session.AddAdjustmentLayer(new ColorLookupAdjustment { Lattice = warm, Source = "Warm" });
-        var path = Path.Combine(Path.GetTempPath(), "composa-lookup-" + Guid.NewGuid().ToString("N")[..8] + ProjectFile.Extension);
+        var path = Path.Combine(Path.GetTempPath(), "kamala-studio-lookup-" + Guid.NewGuid().ToString("N")[..8] + ProjectFile.Extension);
         try
         {
             ProjectFile.Save(session.Document, path);
@@ -624,7 +624,7 @@ public class ColorLookupTests
         var (nr, ng, nb) = none.Sample(0.25f, 0.5f, 0.75f);
         Assert.True(Math.Abs(nr - 0.25f) <= 1 / 255f && Math.Abs(ng - 0.5f) <= 1 / 255f && Math.Abs(nb - 0.75f) <= 1 / 255f, $"{(nr, ng, nb)}");   // the grid is laid out in 8 bits
         // What the export writes reads back as the same table, within the six decimals a .cube carries.
-        var written = ColorLattice.ParseCube(lattice.ToCube("Test look", "Exported from Composa"));
+        var written = ColorLattice.ParseCube(lattice.ToCube("Test look", "Exported from Kamala Studio"));
         Assert.Equal("Test look", written.Title);
         for (var i = 0; i < lattice.Cube.Length; i++) Assert.True(Math.Abs(lattice.Cube[i] - written.Cube[i]) < 1e-6);
     }
@@ -665,7 +665,7 @@ public class ColorLookupTests
     [Fact]
     public void Load_reads_a_file_by_its_name()
     {
-        var folder = Path.Combine(Path.GetTempPath(), "composa-lut-" + Guid.NewGuid().ToString("N")[..8]);
+        var folder = Path.Combine(Path.GetTempPath(), "kamala-studio-lut-" + Guid.NewGuid().ToString("N")[..8]);
         Directory.CreateDirectory(folder);
         var cube = Path.Combine(folder, "look.CUBE");
         var tdl = Path.Combine(folder, "look.3dl");

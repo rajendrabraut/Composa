@@ -1,39 +1,39 @@
 # AI control
 
-Composa can be driven by an AI agent. The agent works in the documents you have open, through the same commands you use: every change it makes is one undoable step, it shows up in the window as it happens, and Ctrl+Z takes it back like anything you did yourself. You keep working alongside it in the same window.
+Kamala Studio can be driven by an AI agent. The agent works in the documents you have open, through the same commands you use: every change it makes is one undoable step, it shows up in the window as it happens, and Ctrl+Z takes it back like anything you did yourself. You keep working alongside it in the same window.
 
 This is what makes the feature safe to try. The agent never touches your files behind your back; it edits what you see, and you can watch, stop and undo.
 
 ## Switching it on
 
-Tick Help > Allow AI Control. It is off by default and remembered between launches. While it is on, Composa listens for agents on a private connection that only your own user account on this machine can reach; nothing is opened to the network. The status bar shows "AI connected" while an agent is attached, or how many are.
+Tick Help > Allow AI Control. It is off by default and remembered between launches. While it is on, Kamala Studio listens for agents on a private connection that only your own user account on this machine can reach; nothing is opened to the network. The status bar shows "AI connected" while an agent is attached, or how many are.
 
-Only one Composa window at a time can accept agents. If you open a second window it says so, and agents keep working in the first.
+Only one Kamala Studio window at a time can accept agents. If you open a second window it says so, and agents keep working in the first.
 
 ## Connecting a client
 
-Composa speaks the [Model Context Protocol](https://modelcontextprotocol.io) (MCP), which is how AI assistants are given tools. Any MCP client can connect: Claude Code, Claude Desktop, or another assistant that supports MCP servers.
+Kamala Studio speaks the [Model Context Protocol](https://modelcontextprotocol.io) (MCP), which is how AI assistants are given tools. Any MCP client can connect: Claude Code, Claude Desktop, or another assistant that supports MCP servers.
 
-An MCP client starts a small program and talks to it. For Composa that program is `composa --mcp`, a bridge that carries the client's messages to the running Composa. Register it with your client as a command:
+An MCP client starts a small program and talks to it. For Kamala Studio that program is `kamala-studio --mcp`, a bridge that carries the client's messages to the running Kamala Studio. Register it with your client as a command:
 
-- **Command**: the path to the `composa` executable. On Linux with a package installed that is just `composa`; with the AppImage or the tarball, the full path to the file. On Windows, `composa.exe` in the folder where Composa is installed.
+- **Command**: the path to the `kamala-studio` executable. On Linux with a package installed that is just `kamala-studio`; with the AppImage or the tarball, the full path to the file. On Windows, `kamala-studio.exe` in the folder where Kamala Studio is installed.
 - **Arguments**: `--mcp`.
 
 For Claude Code, from a terminal:
 
 ```bash
-claude mcp add composa -- composa --mcp
+claude mcp add kamala-studio -- kamala-studio --mcp
 ```
 
 Other clients take the same command and argument in their own configuration, usually a JSON file with a `command` and an `args` entry.
 
 ### The bridge
 
-The bridge outlives Composa. While Composa is not running, or AI control is off, the client sees no tools and any call it makes is answered with a message saying so. The moment Composa starts with AI control on, the tools appear, so you can start, quit, update and restart Composa without touching the client. A request that arrives while the connection is being made waits for it, and a request that was in progress when Composa quit gets an answer instead of hanging.
+The bridge outlives Kamala Studio. While Kamala Studio is not running, or AI control is off, the client sees no tools and any call it makes is answered with a message saying so. The moment Kamala Studio starts with AI control on, the tools appear, so you can start, quit, update and restart Kamala Studio without touching the client. A request that arrives while the connection is being made waits for it, and a request that was in progress when Kamala Studio quit gets an answer instead of hanging.
 
-Add `--launch` after `--mcp` in the registration and the bridge starts Composa itself when nothing answers, once per session. If you quit Composa later, the bridge leaves it closed.
+Add `--launch` after `--mcp` in the registration and the bridge starts Kamala Studio itself when nothing answers, once per session. If you quit Kamala Studio later, the bridge leaves it closed.
 
-Some clients only read the tool list when they start. If a client shows no tools after Composa started, restart the client once.
+Some clients only read the tool list when they start. If a client shows no tools after Kamala Studio started, restart the client once.
 
 ## What an agent can do
 
@@ -60,4 +60,4 @@ Two kinds of request work less well. Asking an agent to draw something recogniza
 
 ## Privacy
 
-The connection between the client and Composa stays on your machine: it is a named pipe on Windows and a socket file in Composa's cache folder on Linux, both readable only by your own user account. What the agent sees of your document, and where that goes, depends on the AI client you use and its provider; Composa itself sends nothing anywhere.
+The connection between the client and Kamala Studio stays on your machine: it is a named pipe on Windows and a socket file in Kamala Studio's cache folder on Linux, both readable only by your own user account. What the agent sees of your document, and where that goes, depends on the AI client you use and its provider; Kamala Studio itself sends nothing anywhere.

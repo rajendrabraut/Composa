@@ -10,11 +10,11 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <Product>Composa</Product>
+    <Product>Kamala Studio</Product>
     <Authors>Dennis van der Stelt</Authors>
-    <Company>Dennis van der Stelt</Company>
+    <Company>rajendrabraut</Company>
     <Copyright>Copyright (c) 2026 Dennis van der Stelt</Copyright>
-    <RepositoryUrl>https://github.com/dvdstelt/Composa</RepositoryUrl>
+    <RepositoryUrl>https://github.com/rajendrabraut/Composa</RepositoryUrl>
   </PropertyGroup>
 
   <!--

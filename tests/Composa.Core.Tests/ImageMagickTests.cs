@@ -30,7 +30,7 @@ public class ImageMagickTests
     public void The_tool_converts_the_first_frame_to_png_and_to_a_16_bit_pam()
     {
         if (ImageMagickTool.Find() is not { } tool) return;
-        var folder = Directory.CreateTempSubdirectory("composa-tests-").FullName;
+        var folder = Directory.CreateTempSubdirectory("kamala-studio-tests-").FullName;
         try
         {
             var png = Path.Combine(folder, "source.png");
@@ -53,7 +53,7 @@ public class ImageMagickTests
     public void The_tool_rasterizes_an_svg_at_its_declared_size_and_scaled()
     {
         if (ImageMagickTool.Find() is not { } tool) return;
-        var path = Path.Combine(Path.GetTempPath(), "composa-" + Guid.NewGuid().ToString("N") + ".svg");
+        var path = Path.Combine(Path.GetTempPath(), "kamala-studio-" + Guid.NewGuid().ToString("N") + ".svg");
         File.WriteAllText(path, "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"50\"><circle cx=\"50\" cy=\"25\" r=\"20\" fill=\"#ff0000\"/></svg>");
         try
         {
@@ -74,7 +74,7 @@ public class ImageMagickTests
         Assert.True(SvgImporter.IsSvg("icon.SVG"));
         Assert.False(SvgImporter.IsSvg("icon.png"));
         Assert.Contains(".svg", ImageFiles.ImportExtensions);
-        var path = Path.Combine(Path.GetTempPath(), "composa-" + Guid.NewGuid().ToString("N") + ".svg");
+        var path = Path.Combine(Path.GetTempPath(), "kamala-studio-" + Guid.NewGuid().ToString("N") + ".svg");
         File.WriteAllText(path, "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"50\"><circle cx=\"50\" cy=\"25\" r=\"20\" fill=\"#ff0000\"/></svg>");
         try
         {
@@ -101,7 +101,7 @@ public class ImageMagickTests
     public void A_file_the_tool_cannot_read_is_invalid_data()
     {
         if (ImageMagickTool.Find() is not { } tool) return;
-        var path = Path.Combine(Path.GetTempPath(), "composa-" + Guid.NewGuid().ToString("N") + ".tiff");
+        var path = Path.Combine(Path.GetTempPath(), "kamala-studio-" + Guid.NewGuid().ToString("N") + ".tiff");
         File.WriteAllBytes(path, [0, 1, 2, 3]);
         try
         {
@@ -117,7 +117,7 @@ public class ImageMagickTests
     {
         if (ImageMagick.IsAvailable) return; // Covered by the decoding tests when it is installed.
 
-        var path = Path.Combine(Path.GetTempPath(), "composa-" + Guid.NewGuid().ToString("N") + ".cr2");
+        var path = Path.Combine(Path.GetTempPath(), "kamala-studio-" + Guid.NewGuid().ToString("N") + ".cr2");
         File.WriteAllBytes(path, [0, 1, 2, 3]);
         try
         {

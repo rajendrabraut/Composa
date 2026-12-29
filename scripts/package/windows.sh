@@ -28,7 +28,7 @@ WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 TREE="$WORK/$NAME"
 
-echo "Building Composa $VERSION for $RID"
+echo "Building Kamala Studio $VERSION for $RID"
 
 # The subject detection models travel with the build; the one not in git is fetched and verified first.
 "$ROOT/scripts/models/fetch.sh"

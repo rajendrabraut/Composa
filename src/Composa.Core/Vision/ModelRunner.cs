@@ -86,7 +86,7 @@ public static class ModelRunner
             if (!model.IsInstalled) throw new InvalidDataException($"The {model.Name} model is not installed: {model.Path} is missing.");
             if (!verified.Contains(model.Id))
             {
-                if (!model.Verify()) throw new InvalidDataException($"{model.Path} is not the {model.Name} model Composa was built with, so it is not used.");
+                if (!model.Verify()) throw new InvalidDataException($"{model.Path} is not the {model.Name} model Kamala Studio was built with, so it is not used.");
                 verified.Add(model.Id);
             }
             var options = new SessionOptions

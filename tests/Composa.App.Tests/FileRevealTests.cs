@@ -5,7 +5,7 @@ namespace Composa.App.Tests;
 /// <summary>What each platform helper would run, recorded instead of run.</summary>
 public sealed class FileRevealTests : IDisposable
 {
-    private readonly string folder = Path.Combine(Path.GetTempPath(), "composa-reveal-" + Guid.NewGuid().ToString("N"));
+    private readonly string folder = Path.Combine(Path.GetTempPath(), "kamala-studio-reveal-" + Guid.NewGuid().ToString("N"));
 
     public FileRevealTests() => Directory.CreateDirectory(folder);
 
@@ -33,8 +33,8 @@ public sealed class FileRevealTests : IDisposable
     [Fact]
     public void Windows_asks_Explorer_to_select_the_file()
     {
-        var command = FileReveal.CommandFor(Platform.Windows, @"C:\Users\ada\Downloads\composa-1.3.0-win-x64-setup (1).exe");
-        Assert.Equivalent(new ShellCommand(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe"), [@"/select,""C:\Users\ada\Downloads\composa-1.3.0-win-x64-setup (1).exe"""], Verbatim: true), command, strict: true);
+        var command = FileReveal.CommandFor(Platform.Windows, @"C:\Users\ada\Downloads\kamala-studio-1.3.0-win-x64-setup (1).exe");
+        Assert.Equivalent(new ShellCommand(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe"), [@"/select,""C:\Users\ada\Downloads\kamala-studio-1.3.0-win-x64-setup (1).exe"""], Verbatim: true), command, strict: true);
     }
 
     [Fact]
@@ -44,7 +44,7 @@ public sealed class FileRevealTests : IDisposable
     [Fact]
     public async Task Linux_asks_the_file_manager_over_DBus()
     {
-        var path = NewFile("composa_1.3.0_amd64 (1).deb");
+        var path = NewFile("kamala-studio_1.3.0_amd64 (1).deb");
         var desktop = new Desktop();
         Assert.True(await desktop.Show(path, Platform.Linux));
         Assert.Empty(desktop.Ran);
@@ -53,8 +53,8 @@ public sealed class FileRevealTests : IDisposable
     }
 
     [Theory]
-    [InlineData("/home/ada/Downloads/composa_1.3.0_amd64.deb", "file:///home/ada/Downloads/composa_1.3.0_amd64.deb")]
-    [InlineData("/home/ada/Downloads/composa_1.3.0_amd64 (1).deb", "file:///home/ada/Downloads/composa_1.3.0_amd64%20%281%29.deb")]
+    [InlineData("/home/ada/Downloads/kamala-studio_1.3.0_amd64.deb", "file:///home/ada/Downloads/kamala-studio_1.3.0_amd64.deb")]
+    [InlineData("/home/ada/Downloads/kamala-studio_1.3.0_amd64 (1).deb", "file:///home/ada/Downloads/kamala-studio_1.3.0_amd64%20%281%29.deb")]
     [InlineData("/home/ada/Téléchargements/a.deb", "file:///home/ada/T%C3%A9l%C3%A9chargements/a.deb")]
     [InlineData("/home/ada/C#/a.deb", "file:///home/ada/C%23/a.deb")] // Not a fragment.
     public void A_file_uri_escapes_every_part_of_the_path(string path, string expected) => Assert.Equal(expected, FileReveal.FileUri(path));
@@ -63,7 +63,7 @@ public sealed class FileRevealTests : IDisposable
     [Fact]
     public async Task Without_a_file_manager_to_answer_the_folder_is_opened()
     {
-        var path = NewFile("Composa-1.3.0-x86_64.AppImage");
+        var path = NewFile("KamalaStudio-1.3.0-x86_64.AppImage");
         var linux = new Desktop(answers: false);
         Assert.True(await linux.Show(path, Platform.Linux));
         Assert.Equal([folder], linux.Opened);

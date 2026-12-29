@@ -429,7 +429,7 @@ public sealed class ColorLattice
         try
         {
             if (!reader.ReadBytes(4).AsSpan().SequenceEqual(Magic)) throw Damaged();
-            if (reader.ReadInt32() != 1) throw new InvalidDataException("The lookup table was written by a newer Composa.");
+            if (reader.ReadInt32() != 1) throw new InvalidDataException("The lookup table was written by a newer Kamala Studio.");
             var size = reader.ReadInt32();
             var curveSize = reader.ReadInt32();
             if (size != 0 && (size < 2 || size > DocumentLimits.MaxLookupSize)) throw Damaged();
