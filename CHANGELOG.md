@@ -6,7 +6,7 @@ All notable changes to Kamala Studio are recorded here. Up to 1.4.0 it was [Comp
 
 ### Changed
 
-- The application is now called Kamala Studio, with its own icon, program name (`kamala-studio`), settings folder and Windows app ID, so it installs next to Composa instead of over it. Settings are not carried over. Projects are still `.cmps` files that either application opens.
+- The application is now called Kamala Studio, with its own icon, program name (`kamala-studio`), settings folder and Windows app ID, so it installs next to Composa instead of over it. Settings are not carried over. Projects are still `.cmps` files that either application opens; with both installed, they keep opening in the one that was there first.
 - This fork looks for updates in its own releases, not upstream's, whose installer would replace it with a build that lacks the fixes below.
 
 ### Security

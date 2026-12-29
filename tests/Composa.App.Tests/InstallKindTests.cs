@@ -24,12 +24,26 @@ public class InstallKindTests
             run ?? ((_, _) => null),
             () => installerLocations);
 
-    [Fact]
-    public void The_installer_and_the_application_agree_on_an_app_ID_that_is_not_Composas()
+    private static string InstallerScript()
     {
         var folder = new DirectoryInfo(AppContext.BaseDirectory);
         while (!File.Exists(Path.Combine(folder.FullName, "packaging", "windows", "composa.iss"))) folder = folder.Parent!;
-        var script = File.ReadAllText(Path.Combine(folder.FullName, "packaging", "windows", "composa.iss"));
+        return File.ReadAllText(Path.Combine(folder.FullName, "packaging", "windows", "composa.iss"));
+    }
+
+    [Fact]
+    public void The_installer_leaves_project_files_with_the_program_that_already_opens_them()
+    {
+        var takesProjects = InstallerScript().Split('\n').Single(line => line.Contains(@"Subkey: ""Software\Classes\.cmps"";"));
+        Assert.Contains("createvalueifdoesntexist", takesProjects);
+        Assert.DoesNotContain("uninsdelete", takesProjects); // Uninstalling would take the files from Composa too.
+        Assert.Contains("if Owner = 'KamalaStudio.Project' then", InstallerScript());
+    }
+
+    [Fact]
+    public void The_installer_and_the_application_agree_on_an_app_ID_that_is_not_Composas()
+    {
+        var script = InstallerScript();
         var id = System.Text.RegularExpressions.Regex.Match(script, @"(?m)^AppId=\{(\{[0-9A-F-]{36}\})").Groups[1].Value;
         Assert.EndsWith($@"\{id}_is1", Install.InnoUninstallKey);
         Assert.NotEqual("{3D9BED7E-2C94-450E-A609-E183B1E42ACA}", id);
