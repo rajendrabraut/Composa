@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <AssemblyName>composa</AssemblyName>
+    <AssemblyName>kamala-studio</AssemblyName>
     <RootNamespace>Composa.App</RootNamespace>
     <ApplicationIcon>../../packaging/icons/composa.ico</ApplicationIcon>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>

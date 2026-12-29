@@ -317,7 +317,7 @@ public static class CameraRawDialog
             var leftOut = LookBake.LeftOutOf(grade).Select(GroupName).ToList();
             try
             {
-                var comment = leftOut.Count > 0 ? $"Saved from Composa's Camera Raw Filter without {string.Join(", ", leftOut)}, which a table cannot hold" : "Saved from Composa's Camera Raw Filter";
+                var comment = leftOut.Count > 0 ? $"Saved from Kamala Studio's Camera Raw Filter without {string.Join(", ", leftOut)}, which a table cannot hold" : "Saved from Kamala Studio's Camera Raw Filter";
                 await Task.Run(() => File.WriteAllText(path, LookBake.Bake(grade, 33, title).ToCube(title, comment)));
                 saved.Text = leftOut.Count > 0 ? $"Saved {Path.GetFileName(path)} without {string.Join(", ", leftOut)}" : $"Saved {Path.GetFileName(path)}";
             }

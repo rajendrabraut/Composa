@@ -78,7 +78,7 @@ public class RawTests
     [Fact]
     public void Decoding_goes_through_imagemagick_at_16_bits_when_it_is_installed()
     {
-        var folder = Path.Combine(Path.GetTempPath(), "composa-tests-" + Guid.NewGuid().ToString("N"));
+        var folder = Path.Combine(Path.GetTempPath(), "kamala-studio-tests-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(folder);
         try
         {

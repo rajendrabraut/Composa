@@ -34,7 +34,7 @@ Section: graphics
 Priority: optional
 Homepage: $HOMEPAGE
 Description: $SUMMARY
- Composa is a layer-based image editor with Photoshop-style tools and
+ Kamala Studio is a layer-based image editor with Photoshop-style tools and
  shortcuts: layers with masks, clipping, blend modes and effects, a full
  selection and brush set, adjustments, text, and Photoshop and camera RAW
  import.

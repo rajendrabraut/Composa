@@ -37,7 +37,7 @@ public sealed class UpdateDownload(HttpMessageHandler? handler = null, TimeSpan?
     public async Task<DownloadResult> Run(ReleaseInfo release, ReleaseAsset asset, string folder, IProgress<DownloadProgress>? progress, CancellationToken cancel)
     {
         if (!ReleaseAsset.IsOwnAsset(asset.Url))
-            return Failed($"{asset.Name} does not come from Composa's own release page, so it was not downloaded.");
+            return Failed($"{asset.Name} does not come from Kamala Studio's own release page, so it was not downloaded.");
         if (release.Checksums is not { } sums || !ReleaseAsset.IsOwnAsset(sums.Url))
             return Failed("This release has no list of checksums, so a download could not be checked. Download it from the release page instead.");
 
@@ -211,8 +211,8 @@ public sealed class UpdateDownload(HttpMessageHandler? handler = null, TimeSpan?
         HttpRequestException => "Could not reach GitHub. Check the connection and try again.",
         HttpIOException => "The connection broke off before the download finished. Try again.",
         IOException io when IsDiskFull(io) => $"There is not enough space in {folder} for the download.",
-        UnauthorizedAccessException or DirectoryNotFoundException => $"Composa cannot write to {folder}.",
-        IOException io => $"Composa could not write the download to {folder}: {io.Message}",
+        UnauthorizedAccessException or DirectoryNotFoundException => $"Kamala Studio cannot write to {folder}.",
+        IOException io => $"Kamala Studio could not write the download to {folder}: {io.Message}",
         _ => null,
     };
 

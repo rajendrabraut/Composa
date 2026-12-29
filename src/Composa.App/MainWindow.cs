@@ -42,7 +42,7 @@ public sealed partial class MainWindow : Window
 
     public MainWindow()
     {
-        Title = "Composa";
+        Title = "Kamala Studio";
         Width = Math.Clamp(settings.WindowWidth, 800, 10000);
         Height = Math.Clamp(settings.WindowHeight, 520, 10000);
         if (settings.Maximized) WindowState = WindowState.Maximized;
@@ -55,7 +55,7 @@ public sealed partial class MainWindow : Window
         MinWidth = 800;
         MinHeight = 520;
         WindowStartupLocation = WindowStartupLocation.CenterScreen;
-        Icon = new WindowIcon(Avalonia.Platform.AssetLoader.Open(new Uri("avares://composa/Assets/icon.png")));
+        Icon = new WindowIcon(Avalonia.Platform.AssetLoader.Open(new Uri("avares://kamala-studio/Assets/icon.png")));
 
         welcome = BuildWelcome();
         var canvasHost = new Panel { Children = { canvas, welcome } };
@@ -124,7 +124,7 @@ public sealed partial class MainWindow : Window
         if (abandoned.Count == 0) return;
         var names = string.Join("\n", abandoned.Select(e => $"• {e.Title} (autosaved {e.SavedAt:g})"));
         var recover = await Dialogs.Prompts.Confirm(this, "Recover Unsaved Work",
-            $"Composa did not close normally last time. These documents had unsaved changes:\n\n{names}\n\nRecover them? Choosing Cancel discards the autosaved copies.", "Recover");
+            $"Kamala Studio did not close normally last time. These documents had unsaved changes:\n\n{names}\n\nRecover them? Choosing Cancel discards the autosaved copies.", "Recover");
         foreach (var entry in abandoned)
         {
             if (recover)
@@ -252,7 +252,7 @@ public sealed partial class MainWindow : Window
             tab.ContextMenu = TabMenu(item);
             tabs.Children.Add(tab);
         }
-        Title = session == null ? "Composa" : $"{session.Title}{(session.IsModified ? " •" : "")} - Composa";
+        Title = session == null ? "Kamala Studio" : $"{session.Title}{(session.IsModified ? " •" : "")} - Kamala Studio";
     }
 
     /// <summary>A click or a scrub in the History panel. Like any command it waits for a drag on the canvas to end.</summary>
@@ -366,7 +366,7 @@ public sealed partial class MainWindow : Window
             var host = new Mcp.McpHost(this);
             host.ConnectionsChanged += UpdateAiText;
             if (await host.StartAsync()) aiControl = host;
-            else ShowProblem("Another Composa window already allows AI control; agents reach that one.");
+            else ShowProblem("Another Kamala Studio window already allows AI control; agents reach that one.");
         }
         else
         {
@@ -532,7 +532,7 @@ public sealed partial class MainWindow : Window
 
     private Panel BuildWelcome()
     {
-        var title = Ui.Label("Composa", size: 26, weight: FontWeight.SemiBold);
+        var title = Ui.Label("Kamala Studio", size: 26, weight: FontWeight.SemiBold);
         title.HorizontalAlignment = HorizontalAlignment.Center;
         var subtitle = Ui.Label("Create a canvas, open a project or image, or drop files here.", Palette.Secondary);
         subtitle.HorizontalAlignment = HorizontalAlignment.Center;

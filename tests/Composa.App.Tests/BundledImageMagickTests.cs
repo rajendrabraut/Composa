@@ -40,7 +40,7 @@ public class BundledImageMagickTests
     public void Converts_the_first_frame_to_png_and_to_a_16_bit_pam()
     {
         var magick = Load();
-        var folder = Directory.CreateTempSubdirectory("composa-tests-").FullName;
+        var folder = Directory.CreateTempSubdirectory("kamala-studio-tests-").FullName;
         try
         {
             // Two pages, so reading only the first is what is being checked: the second is blue.
@@ -67,7 +67,7 @@ public class BundledImageMagickTests
     public void Decodes_an_avif_file()
     {
         var magick = Load();
-        var path = Path.Combine(Path.GetTempPath(), "composa-" + Guid.NewGuid().ToString("N") + ".avif");
+        var path = Path.Combine(Path.GetTempPath(), "kamala-studio-" + Guid.NewGuid().ToString("N") + ".avif");
         try
         {
             using (var image = new Magick.MagickImage(Magick.MagickColors.Orange, 40, 30)) image.Write(path);
@@ -83,7 +83,7 @@ public class BundledImageMagickTests
     {
         var magick = Load();
         Assert.Contains(Magick.MagickNET.SupportedFormats, f => f.Format == Magick.MagickFormat.Svg && f.SupportsReading);
-        var path = Path.Combine(Path.GetTempPath(), "composa-" + Guid.NewGuid().ToString("N") + ".svg");
+        var path = Path.Combine(Path.GetTempPath(), "kamala-studio-" + Guid.NewGuid().ToString("N") + ".svg");
         File.WriteAllText(path, "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"50\"><circle cx=\"50\" cy=\"25\" r=\"20\" fill=\"#ff0000\"/></svg>");
         try
         {
@@ -101,7 +101,7 @@ public class BundledImageMagickTests
     public void A_file_it_cannot_read_is_invalid_data_naming_the_file()
     {
         var magick = Load();
-        var path = Path.Combine(Path.GetTempPath(), "composa-" + Guid.NewGuid().ToString("N") + ".cr2");
+        var path = Path.Combine(Path.GetTempPath(), "kamala-studio-" + Guid.NewGuid().ToString("N") + ".cr2");
         File.WriteAllBytes(path, [0, 1, 2, 3]);
         try
         {
@@ -122,7 +122,7 @@ public class BundledImageMagickTests
     public void A_file_that_is_not_what_its_name_says_is_refused(string extension, ImageMagickOutput output)
     {
         var magick = Load();
-        var path = Path.Combine(Path.GetTempPath(), "composa-" + Guid.NewGuid().ToString("N") + extension);
+        var path = Path.Combine(Path.GetTempPath(), "kamala-studio-" + Guid.NewGuid().ToString("N") + extension);
         using (var image = new Magick.MagickImage(Magick.MagickColors.Red, 12, 8)) File.WriteAllBytes(path, image.ToByteArray(Magick.MagickFormat.Miff));
         try { Assert.Contains(Path.GetFileName(path), Assert.Throws<InvalidDataException>(() => magick.Convert(path, output)).Message); }
         finally { TempFiles.Delete(path); }
@@ -148,7 +148,7 @@ public class BundledImageMagickTests
     [InlineData(15_000, 15_000)] // Sides that fit, and an area that does not.
     public void An_image_larger_than_any_surface_is_refused_before_it_is_decoded(int width, int height)
     {
-        var path = Path.Combine(Path.GetTempPath(), "composa-" + Guid.NewGuid().ToString("N") + ".tiff");
+        var path = Path.Combine(Path.GetTempPath(), "kamala-studio-" + Guid.NewGuid().ToString("N") + ".tiff");
         File.WriteAllBytes(path, Tiff(width, height)); // By hand, since the library no longer makes one this wide either.
         try { Assert.Matches("(?i)limit|exhausted", Assert.Throws<InvalidDataException>(() => Load().Convert(path, ImageMagickOutput.Png)).Message); }
         finally { TempFiles.Delete(path); }

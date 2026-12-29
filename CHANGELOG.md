@@ -1,11 +1,12 @@
 # Changelog
 
-All notable changes to Composa are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+All notable changes to Kamala Studio are recorded here. Up to 1.4.0 it was [Composa](https://github.com/dvdstelt/Composa), which it is based on. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
 ### Changed
 
+- The application is now called Kamala Studio, with its own icon, program name (`kamala-studio`), settings folder and Windows app ID, so it installs next to Composa instead of over it. Settings are not carried over. Projects are still `.cmps` files that either application opens.
 - This fork looks for updates in its own releases, not upstream's, whose installer would replace it with a build that lacks the fixes below.
 
 ### Security

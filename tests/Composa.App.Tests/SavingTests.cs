@@ -17,7 +17,7 @@ public class SavingTests
         Dispatcher.UIThread.RunJobs();
     }
 
-    private static string TempPath() => Path.Combine(Path.GetTempPath(), $"composa-save-{Guid.NewGuid():N}{ProjectFile.Extension}");
+    private static string TempPath() => Path.Combine(Path.GetTempPath(), $"kamala-studio-save-{Guid.NewGuid():N}{ProjectFile.Extension}");
 
     private static SKColor SavedPixel(string path) => ProjectFile.Load(path).Layers[0].Pixels!.GetPixel(5, 5);
 

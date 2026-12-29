@@ -19,7 +19,7 @@ trap 'rm -rf "$STAGE"' EXIT
 # MinVer needs happens a single time.
 COMPOSA_VERSION="$(app_version)"
 export COMPOSA_VERSION
-echo "Building Composa $COMPOSA_VERSION for $RID"
+echo "Building Kamala Studio $COMPOSA_VERSION for $RID"
 
 echo "==> tarball"
 "$HERE/tarball.sh" "$RID" "$OUT"

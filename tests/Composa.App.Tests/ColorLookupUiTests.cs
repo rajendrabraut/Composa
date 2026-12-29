@@ -102,7 +102,7 @@ public class ColorLookupUiTests
         var window = new MainWindow { Width = 1280, Height = 800 };
         window.Show();
         using var picture = Picture();
-        var folder = Path.Combine(Path.GetTempPath(), "composa-lookup-ui-" + Guid.NewGuid().ToString("N")[..8]);
+        var folder = Path.Combine(Path.GetTempPath(), "kamala-studio-lookup-ui-" + Guid.NewGuid().ToString("N")[..8]);
         Directory.CreateDirectory(folder);
         var good = Path.Combine(folder, "warm.cube");
         var broken = Path.Combine(folder, "broken.cube");

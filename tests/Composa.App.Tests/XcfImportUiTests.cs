@@ -26,7 +26,7 @@ public class XcfImportUiTests
         writer.Layers.Add(new XcfWriterLayer { Name = "Badge", Width = 60, Height = 60, X = 200, Y = 100, Mode = 1 }.Filled(new SKColor(0xD0, 0x40, 0x30)));
         writer.Layers.Add(new XcfWriterLayer { Name = "Headline", Width = 180, Height = 40, X = 30, Y = 30, Text = "(text \"Hello\")", Effects = 1 }.Filled(new SKColor(0x20, 0x30, 0x50)));
         writer.Layers.Add(new XcfWriterLayer { Name = "Background", Width = 300, Height = 200 }.Filled(new SKColor(0xF2, 0xE8, 0xD5)));
-        var path = Path.Combine(Path.GetTempPath(), "composa-xcf-" + Guid.NewGuid().ToString("N") + ".xcf");
+        var path = Path.Combine(Path.GetTempPath(), "kamala-studio-xcf-" + Guid.NewGuid().ToString("N") + ".xcf");
         File.WriteAllBytes(path, writer.Build());
         try
         {
@@ -81,7 +81,7 @@ public class XcfImportUiTests
         window.Show();
         var writer = new XcfWriter { Version = 11, Width = 50, Height = 40 };
         writer.Layers.Add(new XcfWriterLayer { Name = "Only", Width = 50, Height = 40 }.Filled(SKColors.Teal));
-        var path = Path.Combine(Path.GetTempPath(), "composa-xcf-" + Guid.NewGuid().ToString("N") + ".xcf");
+        var path = Path.Combine(Path.GetTempPath(), "kamala-studio-xcf-" + Guid.NewGuid().ToString("N") + ".xcf");
         File.WriteAllBytes(path, writer.Build());
         try
         {

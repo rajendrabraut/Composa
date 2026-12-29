@@ -33,7 +33,7 @@ public class PsdImportUiTests
         writer.Layers.Add(new PsdWriterLayer { Name = "Background", Image = Solid(300, 200, new SKColor(0xF2, 0xE8, 0xD5)) });
         writer.Layers.Add(new PsdWriterLayer { Name = "Headline", Image = Solid(180, 40, new SKColor(0x20, 0x30, 0x50)), Left = 30, Top = 30 }.With("TySh", new byte[16]));
         writer.Layers.Add(new PsdWriterLayer { Name = "Badge", Image = Solid(60, 60, new SKColor(0xD0, 0x40, 0x30)), Left = 200, Top = 100, Blend = "diss" }.With("lfx2", new byte[16]));
-        var path = Path.Combine(Path.GetTempPath(), "composa-psd-" + Guid.NewGuid().ToString("N") + ".psd");
+        var path = Path.Combine(Path.GetTempPath(), "kamala-studio-psd-" + Guid.NewGuid().ToString("N") + ".psd");
         File.WriteAllBytes(path, writer.Build());
         try
         {
@@ -85,7 +85,7 @@ public class PsdImportUiTests
         if (!Composa.IO.ImageMagick.IsAvailable) return; // SVG goes through ImageMagick, like HEIC and TIFF.
         var window = new MainWindow { Width = 1280, Height = 800 };
         window.Show();
-        var path = Path.Combine(Path.GetTempPath(), "composa-" + Guid.NewGuid().ToString("N") + ".svg");
+        var path = Path.Combine(Path.GetTempPath(), "kamala-studio-" + Guid.NewGuid().ToString("N") + ".svg");
         File.WriteAllText(path, "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"50\"><circle cx=\"50\" cy=\"25\" r=\"20\" fill=\"#ff0000\"/></svg>");
         try
         {

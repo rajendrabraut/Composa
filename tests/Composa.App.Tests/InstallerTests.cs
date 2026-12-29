@@ -17,15 +17,15 @@ public sealed class InstallerTests
     public async Task The_Windows_setup_is_started_through_the_shell()
     {
         var recorder = new Recorder();
-        Assert.True(await recorder.Start(InstallKind.WindowsInstaller, @"C:\Users\ada\Downloads\composa-1.3.0-win-x64-setup.exe"));
-        Assert.Equivalent(new ShellCommand(@"C:\Users\ada\Downloads\composa-1.3.0-win-x64-setup.exe", [], Shell: true), Assert.Single(recorder.Ran), strict: true);
+        Assert.True(await recorder.Start(InstallKind.WindowsInstaller, @"C:\Users\ada\Downloads\kamala-studio-1.3.0-win-x64-setup.exe"));
+        Assert.Equivalent(new ShellCommand(@"C:\Users\ada\Downloads\kamala-studio-1.3.0-win-x64-setup.exe", [], Shell: true), Assert.Single(recorder.Ran), strict: true);
         Assert.Empty(recorder.Opened);
         Assert.True(Installer.QuitsFirst(InstallKind.WindowsInstaller));
     }
 
     [Theory]
-    [InlineData(InstallKind.Deb, "/home/ada/Downloads/composa_1.3.0_amd64.deb")]
-    [InlineData(InstallKind.Rpm, "/home/ada/Downloads/composa-1.3.0-1.x86_64.rpm")]
+    [InlineData(InstallKind.Deb, "/home/ada/Downloads/kamala-studio_1.3.0_amd64.deb")]
+    [InlineData(InstallKind.Rpm, "/home/ada/Downloads/kamala-studio-1.3.0-1.x86_64.rpm")]
     public async Task A_package_is_opened_with_the_software_installer(InstallKind kind, string path)
     {
         var recorder = new Recorder();
@@ -53,22 +53,22 @@ public sealed class InstallerTests
     [Fact]
     public void Packages_offer_the_command_that_installs_them()
     {
-        Assert.Equal("sudo apt install /home/ada/Downloads/composa_1.3.0_amd64.deb",
-            Installer.TerminalCommand(InstallKind.Deb, "/home/ada/Downloads/composa_1.3.0_amd64.deb"));
-        Assert.Equal("sudo dnf install /home/ada/Downloads/composa-1.3.0-1.x86_64.rpm",
-            Installer.TerminalCommand(InstallKind.Rpm, "/home/ada/Downloads/composa-1.3.0-1.x86_64.rpm"));
+        Assert.Equal("sudo apt install /home/ada/Downloads/kamala-studio_1.3.0_amd64.deb",
+            Installer.TerminalCommand(InstallKind.Deb, "/home/ada/Downloads/kamala-studio_1.3.0_amd64.deb"));
+        Assert.Equal("sudo dnf install /home/ada/Downloads/kamala-studio-1.3.0-1.x86_64.rpm",
+            Installer.TerminalCommand(InstallKind.Rpm, "/home/ada/Downloads/kamala-studio-1.3.0-1.x86_64.rpm"));
         // A second copy's name has a space and brackets, which the shell must not split or glob.
-        Assert.Equal("sudo apt install '/home/ada/Downloads/composa_1.3.0_amd64 (1).deb'",
-            Installer.TerminalCommand(InstallKind.Deb, "/home/ada/Downloads/composa_1.3.0_amd64 (1).deb"));
-        Assert.Equal(@"sudo dnf install '/home/ada/it'\''s/composa-1.3.0-1.x86_64.rpm'",
-            Installer.TerminalCommand(InstallKind.Rpm, "/home/ada/it's/composa-1.3.0-1.x86_64.rpm"));
+        Assert.Equal("sudo apt install '/home/ada/Downloads/kamala-studio_1.3.0_amd64 (1).deb'",
+            Installer.TerminalCommand(InstallKind.Deb, "/home/ada/Downloads/kamala-studio_1.3.0_amd64 (1).deb"));
+        Assert.Equal(@"sudo dnf install '/home/ada/it'\''s/kamala-studio-1.3.0-1.x86_64.rpm'",
+            Installer.TerminalCommand(InstallKind.Rpm, "/home/ada/it's/kamala-studio-1.3.0-1.x86_64.rpm"));
     }
 
     [Fact]
     public void A_downloaded_AppImage_is_made_executable()
     {
         if (OperatingSystem.IsWindows()) return; // No executable bit to set.
-        var path = Path.Combine(Path.GetTempPath(), $"composa-{Guid.NewGuid():N}.AppImage");
+        var path = Path.Combine(Path.GetTempPath(), $"kamala-studio-{Guid.NewGuid():N}.AppImage");
         File.WriteAllBytes(path, [1]);
         try
         {

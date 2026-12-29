@@ -38,12 +38,12 @@ done
 
 ln -sf "../lib/$APP/$APP" "$STAGE/usr/bin/$APP"
 
-install -Dm644 "$ROOT/packaging/$APP.desktop"       "$STAGE/usr/share/applications/$APP.desktop"
-install -Dm644 "$ROOT/packaging/$APP-mime.xml"      "$STAGE/usr/share/mime/packages/$APP.xml"
-install -Dm644 "$ROOT/packaging/$APP.metainfo.xml"  "$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
-install -Dm644 "$ROOT/packaging/$APP.svg"           "$STAGE/usr/share/icons/hicolor/scalable/apps/$APP.svg"
+install -Dm644 "$ROOT/packaging/composa.desktop"       "$STAGE/usr/share/applications/$APP.desktop"
+install -Dm644 "$ROOT/packaging/composa-mime.xml"      "$STAGE/usr/share/mime/packages/$APP.xml"
+install -Dm644 "$ROOT/packaging/composa.metainfo.xml"  "$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"
+install -Dm644 "$ROOT/packaging/composa.svg"           "$STAGE/usr/share/icons/hicolor/scalable/apps/$APP.svg"
 for size in 16 32 48 64 128 256; do
-  install -Dm644 "$ROOT/packaging/icons/$APP-$size.png" \
+  install -Dm644 "$ROOT/packaging/icons/composa-$size.png" \
                  "$STAGE/usr/share/icons/hicolor/${size}x${size}/apps/$APP.png"
 done
 install -Dm644 "$ROOT/LICENSE"      "$STAGE/usr/share/doc/$APP/copyright"

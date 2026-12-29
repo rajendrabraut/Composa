@@ -47,12 +47,12 @@ public static class ReleaseAssets
         if (dotnet == null) return null;
         return kind switch
         {
-            InstallKind.Deb => ("composa_", $"_{deb}.deb"),                       // deb.sh: composa_1.2.0_amd64.deb
-            InstallKind.Rpm => ("composa-", $".{rpm}.rpm"),                       // rpm.sh: composa-1.2.0-1.x86_64.rpm
-            InstallKind.AppImage => ("Composa-", $"-{rpm}.AppImage"),             // appimage.sh: Composa-1.2.0-x86_64.AppImage
-            InstallKind.Tarball => ("composa-", $"-linux-{dotnet}.tar.gz"),       // tarball.sh: composa-1.2.0-linux-x64.tar.gz
-            InstallKind.WindowsInstaller => ("composa-", $"-win-{dotnet}-setup.exe"), // windows.sh: composa-1.2.0-win-x64-setup.exe
-            InstallKind.WindowsZip => ("composa-", $"-win-{dotnet}.zip"),         // windows.sh: composa-1.2.0-win-x64.zip
+            InstallKind.Deb => ("kamala-studio_", $"_{deb}.deb"),                       // deb.sh: kamala-studio_1.2.0_amd64.deb
+            InstallKind.Rpm => ("kamala-studio-", $".{rpm}.rpm"),                       // rpm.sh: kamala-studio-1.2.0-1.x86_64.rpm
+            InstallKind.AppImage => ("KamalaStudio-", $"-{rpm}.AppImage"),             // appimage.sh: KamalaStudio-1.2.0-x86_64.AppImage
+            InstallKind.Tarball => ("kamala-studio-", $"-linux-{dotnet}.tar.gz"),       // tarball.sh: kamala-studio-1.2.0-linux-x64.tar.gz
+            InstallKind.WindowsInstaller => ("kamala-studio-", $"-win-{dotnet}-setup.exe"), // windows.sh: kamala-studio-1.2.0-win-x64-setup.exe
+            InstallKind.WindowsZip => ("kamala-studio-", $"-win-{dotnet}.zip"),         // windows.sh: kamala-studio-1.2.0-win-x64.zip
             _ => null,
         };
     }

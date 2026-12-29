@@ -96,7 +96,7 @@ public class HostileFileTests
     [Fact]
     public void A_program_is_only_found_in_an_absolute_folder_of_the_path()
     {
-        var folder = Directory.CreateTempSubdirectory("composa-tests-").FullName;
+        var folder = Directory.CreateTempSubdirectory("kamala-studio-tests-").FullName;
         try
         {
             var program = Path.Combine(folder, OperatingSystem.IsWindows() ? "tool.exe" : "tool");
@@ -118,7 +118,7 @@ public class HostileFileTests
     [InlineData("push graphic-context", null)]
     public void Only_the_formats_meant_for_imagemagick_reach_it(string start, string? format)
     {
-        var path = Path.Combine(Path.GetTempPath(), "composa-" + Guid.NewGuid().ToString("N") + ".tiff");
+        var path = Path.Combine(Path.GetTempPath(), "kamala-studio-" + Guid.NewGuid().ToString("N") + ".tiff");
         File.WriteAllBytes(path, Encoding.Latin1.GetBytes(start.PadRight(16, '\0')));
         try { Assert.Equal(format, ImageMagick.FormatOf(path)); }
         finally { TempFiles.Delete(path); }

@@ -1,4 +1,4 @@
-; Inno Setup script for the Composa installer. Built by scripts/package/windows.sh, which passes
+; Inno Setup script for the Kamala Studio installer. Built by scripts/package/windows.sh, which passes
 ; every value that changes per build; nothing here is edited at release time.
 ;
 ;   AppVersion    the MinVer version, e.g. 0.4.0 or 0.4.1-alpha.0.3
@@ -12,18 +12,18 @@
   #error Build this through scripts/package/windows.sh, which supplies the version and paths.
 #endif
 
-#define AppName "Composa"
-#define AppExe "composa.exe"
-#define AppUrl "https://github.com/dvdstelt/Composa"
+#define AppName "Kamala Studio"
+#define AppExe "kamala-studio.exe"
+#define AppUrl "https://github.com/rajendrabraut/Composa"
 
 [Setup]
 ; The AppId identifies the installation to Windows across upgrades and uninstalls. Never change it,
 ; or a new version installs next to the old one instead of replacing it.
-AppId={{3D9BED7E-2C94-450E-A609-E183B1E42ACA}
+AppId={{700FA2B4-86D4-42D3-93E6-BE169E12FBA7}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
-AppPublisher=Dennis van der Stelt
+AppPublisher=rajendrabraut
 AppPublisherURL={#AppUrl}
 AppSupportURL={#AppUrl}/issues
 AppUpdatesURL={#AppUrl}/releases
@@ -50,7 +50,7 @@ WizardStyle=modern
 Compression=lzma2/max
 SolidCompression=yes
 ChangesAssociations=yes
-; Composa running during an upgrade holds its own files open.
+; Kamala Studio running during an upgrade holds its own files open.
 CloseApplications=yes
 
 [Tasks]
@@ -64,19 +64,19 @@ Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppExe}"
 Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
 
 [Registry]
-; Composa owns .cmps, its own project format, so it becomes the default for it.
-Root: HKA; Subkey: "Software\Classes\.cmps"; ValueType: string; ValueName: ""; ValueData: "Composa.Project"; Flags: uninsdeletevalue
-Root: HKA; Subkey: "Software\Classes\.cmps\OpenWithProgids"; ValueType: string; ValueName: "Composa.Project"; ValueData: ""; Flags: uninsdeletevalue
-Root: HKA; Subkey: "Software\Classes\Composa.Project"; ValueType: string; ValueName: ""; ValueData: "Composa project"; Flags: uninsdeletekey
-Root: HKA; Subkey: "Software\Classes\Composa.Project\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{#AppExe},0"
-Root: HKA; Subkey: "Software\Classes\Composa.Project\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExe}"" ""%1"""
+; .cmps is the project format, shared with Composa, so it becomes the default for it.
+Root: HKA; Subkey: "Software\Classes\.cmps"; ValueType: string; ValueName: ""; ValueData: "KamalaStudio.Project"; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\.cmps\OpenWithProgids"; ValueType: string; ValueName: "KamalaStudio.Project"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\KamalaStudio.Project"; ValueType: string; ValueName: ""; ValueData: "Kamala Studio project"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\KamalaStudio.Project\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{#AppExe},0"
+Root: HKA; Subkey: "Software\Classes\KamalaStudio.Project\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExe}"" ""%1"""
 
 ; Images are offered under "Open with" but never taken over: someone installing an editor has not
 ; asked for it to replace their photo viewer.
-Root: HKA; Subkey: "Software\Classes\Composa.Image"; ValueType: string; ValueName: ""; ValueData: "Image"; Flags: uninsdeletekey
-Root: HKA; Subkey: "Software\Classes\Composa.Image\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{#AppExe},0"
-Root: HKA; Subkey: "Software\Classes\Composa.Image\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExe}"" ""%1"""
-#define OpenWith(Extension) 'Root: HKA; Subkey: "Software\Classes\' + Extension + '\OpenWithProgids"; ValueType: string; ValueName: "Composa.Image"; ValueData: ""; Flags: uninsdeletevalue'
+Root: HKA; Subkey: "Software\Classes\KamalaStudio.Image"; ValueType: string; ValueName: ""; ValueData: "Image"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\KamalaStudio.Image\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{app}\{#AppExe},0"
+Root: HKA; Subkey: "Software\Classes\KamalaStudio.Image\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExe}"" ""%1"""
+#define OpenWith(Extension) 'Root: HKA; Subkey: "Software\Classes\' + Extension + '\OpenWithProgids"; ValueType: string; ValueName: "KamalaStudio.Image"; ValueData: ""; Flags: uninsdeletevalue'
 #emit OpenWith(".png")
 #emit OpenWith(".jpg")
 #emit OpenWith(".jpeg")

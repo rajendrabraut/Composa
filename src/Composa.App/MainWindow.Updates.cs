@@ -121,7 +121,7 @@ public sealed partial class MainWindow
         if (UpdateCheck.Channel == UpdateChannel.Managed)
         {
             await Prompts.Alert(this, "Check for Updates",
-                $"Composa {AppInfo.Version} was installed through your package manager, which is where updates come from. " +
+                $"Kamala Studio {AppInfo.Version} was installed through your package manager, which is where updates come from. " +
                 "Use it to upgrade, rather than downloading a build that it does not know about.");
             return;
         }
@@ -139,7 +139,7 @@ public sealed partial class MainWindow
                     "Could not reach the release page to check for a newer version. Please try again later.");
                 break;
             default:
-                await Prompts.Alert(this, "Check for Updates", $"Composa {AppInfo.Version} is the latest version.");
+                await Prompts.Alert(this, "Check for Updates", $"Kamala Studio {AppInfo.Version} is the latest version.");
                 break;
         }
     }
@@ -194,7 +194,7 @@ public sealed partial class MainWindow
         if (downloadedPath is not { } path || pendingUpdateVersion is not { } version) return;
         var kind = pendingKind;
         string? hint = !Installer.HasOne(kind) ? null
-            : Installer.QuitsFirst(kind) ? "Quit Composa, asking about unsaved work as Quit does, and start the setup, which upgrades it in place"
+            : Installer.QuitsFirst(kind) ? "Quit Kamala Studio, asking about unsaved work as Quit does, and start the setup, which upgrades it in place"
             : "Open the package in your software installer";
         updateNotice.ShowReady(version, path, hint, Installer.TerminalCommand(kind, path));
     }

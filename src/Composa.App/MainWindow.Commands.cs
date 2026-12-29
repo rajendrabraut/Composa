@@ -262,9 +262,9 @@ public sealed partial class MainWindow
             Line(),
             aiControl,
             Line(),
-            Item("About Composa", () => _ = Prompts.Alert(this, "About Composa",
-            $"Composa {AppInfo.Version}\n\nA layer-based image editor for compositing and retouching, built with .NET, Avalonia and Skia. " +
-            "It is a from-scratch implementation of the open-source macOS app Compositor by Robbie Tilton (MIT license)."), needsDocument: false));
+            Item("About Kamala Studio", () => _ = Prompts.Alert(this, "About Kamala Studio",
+            $"Kamala Studio {AppInfo.Version}\n\nA layer-based image editor for compositing and retouching, built with .NET, Avalonia and Skia. " +
+            "It is based on Composa by Dennis van der Stelt, a from-scratch implementation of the open-source macOS app Compositor by Robbie Tilton (both MIT license)."), needsDocument: false));
         BuildToolKeys();
         ApplyShortcutOverrides();
         return menu;
@@ -477,7 +477,7 @@ public sealed partial class MainWindow
 
     // ---- Files --------------------------------------------------------------------------------------------------
 
-    private static readonly FilePickerFileType ProjectType = new("Composa project") { Patterns = ["*" + ProjectFile.Extension] };
+    private static readonly FilePickerFileType ProjectType = new("Kamala Studio project") { Patterns = ["*" + ProjectFile.Extension] };
     private static readonly string[] ImageExtensions = [.. ImageFiles.ImportExtensions, .. RawImporter.Extensions];
     private static readonly FilePickerFileType ImageType = new("Images") { Patterns = ImageExtensions.Select(e => "*" + e).ToArray() };
     private static readonly FilePickerFileType RawType = new("Camera RAW") { Patterns = RawImporter.Extensions.Select(e => "*" + e).ToArray() };
@@ -760,7 +760,7 @@ public sealed partial class MainWindow
         {
             var title = session.Title;
             var names = string.Join(", ", baked.Select(l => l.Name));
-            Busy(() => File.WriteAllText(path, LookBake.Bake(baked, size, title).ToCube(title, $"Exported from Composa: {names}")));
+            Busy(() => File.WriteAllText(path, LookBake.Bake(baked, size, title).ToCube(title, $"Exported from Kamala Studio: {names}")));
         }
         catch (Exception error) { await Prompts.Alert(this, "Couldn't export", error.Message); }
     }

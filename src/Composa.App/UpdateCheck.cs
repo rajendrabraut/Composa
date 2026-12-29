@@ -54,7 +54,7 @@ public sealed class GitHubReleaseSource(HttpMessageHandler? handler = null) : IR
     /// GitHub refuses a request with no User-Agent. Nothing identifying is sent: no version, no
     /// machine details, no identifier of any kind. The download sends exactly the same.
     /// </summary>
-    public const string UserAgent = "Composa";
+    public const string UserAgent = "KamalaStudio";
 
     private sealed record Payload(
         [property: JsonPropertyName("tag_name")] string? TagName,

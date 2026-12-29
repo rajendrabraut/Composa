@@ -25,7 +25,7 @@ public class CameraRawLookTests
         window.Show();
         var photo = Composa.Rendering.Pixels.NewColor(160, 100);   // Kept alive: the panel's timer reads it until the panel is closed.
         photo.Erase(new SKColor(128, 110, 100));
-        var folder = Path.Combine(Path.GetTempPath(), "composa-raw-look-" + Guid.NewGuid().ToString("N")[..8]);
+        var folder = Path.Combine(Path.GetTempPath(), "kamala-studio-raw-look-" + Guid.NewGuid().ToString("N")[..8]);
         Directory.CreateDirectory(folder);
         var path = Path.Combine(folder, "Sunset.cube");
         try

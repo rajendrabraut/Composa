@@ -356,7 +356,7 @@ public class XcfTests
     {
         var big = Writer(1, 2, 2).Build();
         big[14] = 0; big[15] = 6; big[16] = 0x1A; big[17] = 0x80;   // 400,000 wide
-        Assert.Contains("larger than Composa can hold", Assert.Throws<XcfException>(() => XcfImport.Load(big)).Message);
+        Assert.Contains("larger than Kamala Studio can hold", Assert.Throws<XcfException>(() => XcfImport.Load(big)).Message);
         var type = Writer(1, 2, 2).Build();
         type[25] = 7;
         Assert.Equal("This is not a GIMP file.", Assert.Throws<XcfException>(() => XcfImport.Load(type)).Message);
@@ -387,7 +387,7 @@ public class XcfTests
                 AssertColor(new SKColor(expected[i], expected[i + 1], expected[i + 2], 255), cut.Pixels.GetPixel(x, y));
             }
         // No room even then.
-        Assert.Contains("larger than Composa can hold", Assert.Throws<XcfException>(() => Load(writer, 150)).Message);
+        Assert.Contains("larger than Kamala Studio can hold", Assert.Throws<XcfException>(() => Load(writer, 150)).Message);
     }
 
     // ── text ─────────────────────────────────────────────────────────────────
@@ -455,7 +455,7 @@ public class XcfTests
         Assert.True(XcfImport.IsXcf(bytes));
         AssertPixels(Assert.Single(XcfImport.Load(bytes).Layers), layer.Rgba!, 6);
 
-        var folder = Path.Combine(Path.GetTempPath(), "composa-xcfgz-" + Guid.NewGuid().ToString("N")[..8]);
+        var folder = Path.Combine(Path.GetTempPath(), "kamala-studio-xcfgz-" + Guid.NewGuid().ToString("N")[..8]);
         Directory.CreateDirectory(folder);
         try
         {

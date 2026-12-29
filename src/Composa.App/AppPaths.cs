@@ -45,7 +45,7 @@ public static partial class AppPaths
                 if (string.IsNullOrEmpty(config)) config = Path.Combine(home, ".config");
                 var cache = variable("XDG_CACHE_HOME");
                 if (string.IsNullOrEmpty(cache)) cache = Path.Combine(home, ".cache");
-                return new(Path.Combine(config, "composa"), Path.Combine(cache, "composa"));
+                return new(Path.Combine(config, "kamala-studio"), Path.Combine(cache, "kamala-studio"));
         }
     }
 

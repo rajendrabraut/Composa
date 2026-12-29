@@ -9,7 +9,7 @@ namespace Composa.App;
 /// </summary>
 public static class AppInfo
 {
-    public const string Name = "Composa";
+    public const string Name = "Kamala Studio";
 
     /// <summary>
     /// The repository this build is released from, and so the only one it takes updates from: upstream's installer would

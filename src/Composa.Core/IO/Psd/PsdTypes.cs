@@ -7,7 +7,7 @@ namespace Composa.IO.Psd;
 public sealed class PsdException(string message) : IOException(message)
 {
     public static PsdException Truncated() => new("The Photoshop file could not be read. It may be damaged or incomplete.");
-    public static PsdException TooLarge() => new($"The Photoshop file is larger than Composa can hold: {DocumentLimits.MaxSide:N0} pixels a side and {DocumentLimits.MaxSurfaceMegapixels} megapixels for any one layer, {DocumentLimits.DocumentBudgetMegapixels} megapixels of layers in all.");
+    public static PsdException TooLarge() => new($"The Photoshop file is larger than Kamala Studio can hold: {DocumentLimits.MaxSide:N0} pixels a side and {DocumentLimits.MaxSurfaceMegapixels} megapixels for any one layer, {DocumentLimits.DocumentBudgetMegapixels} megapixels of layers in all.");
 }
 
 /// <summary>What a Photoshop layer was, judged from the extra data it carries.</summary>

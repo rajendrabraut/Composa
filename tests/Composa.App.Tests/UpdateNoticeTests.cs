@@ -56,13 +56,13 @@ public class UpdateNoticeTests
         notice.ShowProgress(Version, new DownloadProgress(12_345_678, 45_117_217));
 
         Assert.Equal(UpdateNotice.Phase.Downloading, notice.State);
-        Assert.Equal("Downloading Composa 9.9.9… 12.3 of 45.1 MB", notice.Message);
+        Assert.Equal("Downloading Kamala Studio 9.9.9… 12.3 of 45.1 MB", notice.Message);
         Assert.Equal(["Cancel"], notice.Buttons);
         Assert.True(Screenshots.Save(window, "20-update-downloading"));
 
         // Without a size from the server there is only the count.
         notice.ShowProgress(Version, new DownloadProgress(2_000_000, null));
-        Assert.Equal("Downloading Composa 9.9.9… 2.0 MB", notice.Message);
+        Assert.Equal("Downloading Kamala Studio 9.9.9… 2.0 MB", notice.Message);
 
         notice.Press("Cancel");
         Dispatcher.UIThread.RunJobs();
@@ -90,13 +90,13 @@ public class UpdateNoticeTests
     {
         var (window, notice) = Open();
         window.Height = 160;
-        notice.ShowReady(Version, "/home/ada/Downloads/composa_9.9.9_amd64.deb", "Open the package in your software installer",
-            "sudo apt install /home/ada/Downloads/composa_9.9.9_amd64.deb");
+        notice.ShowReady(Version, "/home/ada/Downloads/kamala-studio_9.9.9_amd64.deb", "Open the package in your software installer",
+            "sudo apt install /home/ada/Downloads/kamala-studio_9.9.9_amd64.deb");
 
         Assert.Equal(UpdateNotice.Phase.Ready, notice.State);
-        Assert.Equal("Composa 9.9.9 is ready in Downloads: composa_9.9.9_amd64.deb", notice.Message);
+        Assert.Equal("Kamala Studio 9.9.9 is ready in Downloads: kamala-studio_9.9.9_amd64.deb", notice.Message);
         Assert.Equal(["Show in Folder", "Install"], notice.Buttons);
-        Assert.Equal("sudo apt install /home/ada/Downloads/composa_9.9.9_amd64.deb", notice.Command);
+        Assert.Equal("sudo apt install /home/ada/Downloads/kamala-studio_9.9.9_amd64.deb", notice.Command);
         Assert.True(Screenshots.Save(window, "20-update-ready-package"));
     }
 
@@ -104,7 +104,7 @@ public class UpdateNoticeTests
     public void A_download_without_an_installer_is_shown_in_its_folder_only()
     {
         var (window, notice) = Open();
-        notice.ShowReady(Version, "/home/ada/Downloads/Composa-9.9.9-x86_64.AppImage", null, null);
+        notice.ShowReady(Version, "/home/ada/Downloads/KamalaStudio-9.9.9-x86_64.AppImage", null, null);
         Assert.Equal(["Show in Folder"], notice.Buttons);
         Assert.Null(notice.Command);
         Assert.True(Screenshots.Save(window, "20-update-ready-appimage"));
@@ -114,13 +114,13 @@ public class UpdateNoticeTests
     public async Task The_command_is_copied_to_the_clipboard()
     {
         var (window, notice) = Open();
-        notice.ShowReady(Version, "/home/ada/Downloads/composa-9.9.9-1.x86_64.rpm", "Open the package in your software installer",
-            "sudo dnf install /home/ada/Downloads/composa-9.9.9-1.x86_64.rpm");
+        notice.ShowReady(Version, "/home/ada/Downloads/kamala-studio-9.9.9-1.x86_64.rpm", "Open the package in your software installer",
+            "sudo dnf install /home/ada/Downloads/kamala-studio-9.9.9-1.x86_64.rpm");
         var copy = notice.GetVisualDescendants().OfType<Button>().Single(b => b.Content as string == "Copy");
         copy.RaiseEvent(new Avalonia.Interactivity.RoutedEventArgs(Button.ClickEvent));
         for (var i = 0; i < 20 && copy.Content as string != "Copied"; i++) { Dispatcher.UIThread.RunJobs(); await Task.Delay(10, TestContext.Current.CancellationToken); }
         Assert.Equal("Copied", copy.Content);
-        Assert.Equal("sudo dnf install /home/ada/Downloads/composa-9.9.9-1.x86_64.rpm", await Avalonia.Input.Platform.ClipboardExtensions.TryGetTextAsync(window.Clipboard!));
+        Assert.Equal("sudo dnf install /home/ada/Downloads/kamala-studio-9.9.9-1.x86_64.rpm", await Avalonia.Input.Platform.ClipboardExtensions.TryGetTextAsync(window.Clipboard!));
     }
 
     [AvaloniaFact]

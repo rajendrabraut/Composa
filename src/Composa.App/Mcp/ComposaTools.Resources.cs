@@ -12,17 +12,17 @@ namespace Composa.App.Mcp;
 /// </summary>
 public sealed partial class ComposaTools
 {
-    [McpServerResource(UriTemplate = "composa://documents", Name = "documents", Title = "Open documents", MimeType = "text/plain")]
-    [Description("The documents open in Composa, numbered as their tabs are.")]
+    [McpServerResource(UriTemplate = "kamala-studio://documents", Name = "documents", Title = "Open documents", MimeType = "text/plain")]
+    [Description("The documents open in Kamala Studio, numbered as their tabs are.")]
     public async Task<TextResourceContents> DocumentsResource(RequestContext<ReadResourceRequestParams> context) =>
         new() { Uri = context.Params!.Uri!, MimeType = "text/plain", Text = await ListDocuments() };
 
-    [McpServerResource(UriTemplate = "composa://documents/{number}", Name = "document", Title = "A document's layers", MimeType = "text/plain")]
+    [McpServerResource(UriTemplate = "kamala-studio://documents/{number}", Name = "document", Title = "A document's layers", MimeType = "text/plain")]
     [Description("The canvas and the layer stack of the document with that tab number, top layer first.")]
     public async Task<TextResourceContents> DocumentResource(RequestContext<ReadResourceRequestParams> context, string number) =>
         new() { Uri = context.Params!.Uri!, MimeType = "text/plain", Text = await DescribeDocument(Number(number)) };
 
-    [McpServerResource(UriTemplate = "composa://documents/{number}/image", Name = "document_image", Title = "A document as an image", MimeType = "image/png")]
+    [McpServerResource(UriTemplate = "kamala-studio://documents/{number}/image", Name = "document_image", Title = "A document as an image", MimeType = "image/png")]
     [Description("The document with that tab number as it looks now, flattened to a PNG at most 1024 px on its longest side.")]
     public async Task<BlobResourceContents> DocumentImageResource(RequestContext<ReadResourceRequestParams> context, string number)
     {
