@@ -4,7 +4,7 @@ using System.Text;
 namespace Composa.App;
 
 /// <summary>
-/// Where Composa keeps its own files, in each platform's own convention: XDG on Linux, the roaming
+/// Where Kamala Studio keeps its own files, in each platform's own convention: XDG on Linux, the roaming
 /// and local application data folders on Windows, and Application Support and Caches on macOS.
 /// Settings and crash-recovery copies both ask here, so a platform is added in one place. The
 /// person's Downloads folder, where an update is saved, is found here too.
